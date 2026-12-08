@@ -136,15 +136,15 @@ a{color:#005ede}a:hover{color:#0d162e}
 </div>
 </div>
 </sc-if>
-<div class="cm-map" style="position: relative; flex: 1; min-height: 520px; overflow: hidden">
+<div class="cm-map" style="{{ mapStyle }}">
 
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none">
+<div aria-hidden="true" style="{{ shiftStyle }}">
 <sc-for list="{{ halos }}" as="h" hint-placeholder-count="0"><span style="{{ h.style }}"></span></sc-for>
 </div>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none">
+<div aria-hidden="true" style="{{ shiftStyle }}">
 <sc-for list="{{ pins }}" as="p" hint-placeholder-count="8"><span style="{{ p.dotStyle }}"></span></sc-for>
 </div>
-<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; isolation: isolate; pointer-events: none">
+<div style="{{ pinLayerStyle }}">
 <sc-for list="{{ pins }}" as="p" hint-placeholder-count="8">
 <dc-import name="MapPin" x="{{ p.x }}" y="{{ p.y }}" count="{{ p.count }}" price="{{ p.price }}" active="{{ p.active }}" viewed="{{ p.viewed }}" tone="{{ p.tone }}" badge="{{ p.badge }}" on-pick="{{ p.pick }}" show-dot="{{ false }}" hint-size="0,0"></dc-import>
 </sc-for>
@@ -200,7 +200,7 @@ a{color:#005ede}a:hover{color:#0d162e}
 </sc-if>
 
 <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
-<aside aria-label="Объявления" style="position: absolute; top: 0; left: 0; bottom: 0; z-index: 5; width: 414px; max-width: calc(100% - 48px); box-sizing: border-box; background: #ffffff; border-right: 1px solid #d0d8e9; display: flex; flex-direction: column">
+<aside aria-label="Объявления" style="{{ listStyle }}">
 <sc-if value="{{ canClose }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Закрыть" onClick="{{ close }}" style="position: absolute; top: 14px; right: 18px; z-index: 1; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; color: #7683a0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path d="M14.207 3.20703L9.41406 8L14.207 12.793L12.793 14.207L8 9.41406L3.20703 14.207L1.79297 12.793L6.58594 8L1.79297 3.20703L3.20703 1.79297L8 6.58594L12.793 1.79297L14.207 3.20703Z"></path></svg></button></sc-if>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 80px">
 <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="display: block; margin-bottom: 12px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; color: #005ede; cursor: pointer">{{ backLabel }}</button></sc-if>
@@ -213,6 +213,7 @@ a{color:#005ede}a:hover{color:#0d162e}
 <sc-if value="{{ e.head }}" hint-placeholder-val="{{ false }}"><div style="{{ e.headStyle }}"><div style="font-size: 18px; line-height: 24px; font-weight: 700; color: #0d162e">{{ e.title }}</div><div style="margin-top: 2px; font-size: 14px; line-height: 20px; color: #697797">{{ e.sub }}</div></div></sc-if>
 <sc-if value="{{ e.plain }}" hint-placeholder-val="{{ true }}"><dc-import name="ListingCard" item="{{ e.item }}" hint-size="381px,362px"></dc-import></sc-if>
 <sc-if value="{{ e.rich }}" hint-placeholder-val="{{ false }}"><dc-import name="RichCard" item="{{ e.item }}" hint-size="381px,560px"></dc-import></sc-if>
+<sc-if value="{{ e.richH }}" hint-placeholder-val="{{ false }}"><dc-import name="RichRow" item="{{ e.item }}" hint-size="740px,340px"></dc-import></sc-if>
 <sc-if value="{{ e.more }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; line-height: 20px; color: #697797">{{ e.more }}</div></sc-if>
 </sc-for>
 </div>
@@ -239,7 +240,7 @@ a{color:#005ede}a:hover{color:#0d162e}
 </aside>
 </sc-if>
 
-<button type="button" class="cm-scen" onClick="{{ openSettings }}" style="position: absolute; left: 50%; bottom: 20px; z-index: 6; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: #2b3348; box-shadow: 0 6px 20px rgba(13,22,46,.25); color: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; cursor: pointer; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path d="M2 3h7v2H2zM11 3h3v2h-3zM9 1.5h2v5H9zM2 11h3v2H2zM7 11h7v2H7zM5 9.5h2v5H5z"></path></svg>Сценарий: {{ scenLabel }}</button>
+<button type="button" class="cm-scen" onClick="{{ openSettings }}" style="{{ scenStyle }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path d="M2 3h7v2H2zM11 3h3v2h-3zM9 1.5h2v5H9zM2 11h3v2H2zM7 11h7v2H7zM5 9.5h2v5H5z"></path></svg>Сценарий: {{ scenLabel }}</button>
 </div>
 <sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(13,22,46,.5)">
@@ -250,6 +251,12 @@ a{color:#005ede}a:hover{color:#0d162e}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ scenOpts }}" as="s" hint-placeholder-count="4">
 <button type="button" class="cm-opt" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="{{ s.radio }}"><span style="{{ s.dot }}"></span></span><span style="display: flex; flex-direction: column; text-align: left"><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #0d162e">{{ s.label }}</span><span style="font-size: 14px; line-height: 20px; color: #697797">{{ s.sub }}</span></span></button>
+</sc-for>
+</div>
+<div style="margin: 24px 0 8px; font-size: 16px; line-height: 22px; font-weight: 700">Сниппет в вариантах</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ snipOpts }}" as="s" hint-placeholder-count="2">
+<button type="button" class="cm-opt" onClick="{{ s.pick }}" style="{{ s.style }}"><span style="{{ s.radio }}"><span style="{{ s.dot }}"></span></span><span style="display: flex; flex-direction: column; text-align: left"><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #0d162e">{{ s.label }}</span><span style="font-size: 13px; line-height: 18px; color: #697797">{{ s.sub }}</span></span></button>
 </sc-for>
 </div>
 <div style="margin: 24px 0 8px; font-size: 16px; line-height: 22px; font-weight: 700">Тип бизнеса</div>
@@ -320,6 +327,53 @@ a{color:#005ede}a:hover{color:#0d162e}
 <div style="display: flex; align-items: center; gap: 10px">
 <button type="button" class="cm-primary" style="display: inline-flex; align-items: center; height: 44px; padding: 16px; box-sizing: border-box; border: 1px solid transparent; border-radius: 8px; background: #006cfd; color: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; cursor: pointer">{{ item.phone }}</button>
 <button type="button" class="cm-secondary" style="display: flex; align-items: center; height: 44px; padding: 16px; box-sizing: border-box; border: 1px solid transparent; border-radius: 8px; background: #e6f0ff; color: #005ede; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; cursor: pointer">Написать</button>
+</div>
+</article></template><template data-dc="RichRow"><article style="display: flex; gap: 20px; width: 740px; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e">
+<div style="position: relative; flex: none; width: 264px; height: 220px; border-radius: 12px; overflow: hidden; isolation: isolate; background: #f3f5fa">
+<div style="{{ frameStyle }}"><img src="{{ item.photo }}" alt="" style="{{ photoStyle }}"></div>
+<sc-if value="{{ hasTier }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 8px; left: 8px; z-index: 2; max-width: 200px; {{ tierPill }}">{{ item.tierLabel }}</span></sc-if>
+<button type="button" aria-label="В избранное" class="cm-fav" style="position: absolute; top: 8px; right: 8px; z-index: 2; width: 32px; height: 32px; padding: 1px 6px; border: 1px solid transparent; border-radius: 50%; background: rgba(0,0,0,.4); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.92985 2.98057C3.30651 2.98057 2 4.2751 2 5.86045C2 7.98029 3.47642 9.98125 5.18121 11.5522C6.01024 12.3161 6.84355 12.9324 7.47135 13.3583C7.67187 13.4943 7.85044 13.6102 8 13.7046C8.14955 13.6102 8.32812 13.4943 8.52864 13.3583C9.15645 12.9324 9.98976 12.3161 10.8188 11.5522C12.5236 9.98125 14 7.98029 14 5.86045C14 4.2751 12.6935 2.98057 11.0701 2.98057C10.1422 2.98057 9.31684 3.40329 8.77912 4.06511L8 5.02403L7.22088 4.06511C6.68316 3.40329 5.85776 2.98057 4.92985 2.98057ZM8 14.864C7.50995 15.7272 7.50968 15.727 7.50939 15.7269L7.50867 15.7265L7.50675 15.7254L7.50102 15.7222L7.48206 15.7114C7.46615 15.7024 7.44376 15.6896 7.41532 15.6731C7.35847 15.64 7.27737 15.5922 7.17548 15.5301C6.97183 15.4061 6.68444 15.2251 6.34114 14.9923C5.65645 14.5278 4.73976 13.8507 3.81879 13.0021C2.02358 11.3479 0 8.84707 0 5.86045C0 3.17093 2.2124 1 4.92985 1C6.09012 1 7.15776 1.3959 8 2.05749C8.84224 1.3959 9.90988 1 11.0701 1C13.7876 1 16 3.17093 16 5.86045C16 8.84707 13.9764 11.3479 12.1812 13.0021C11.2602 13.8507 10.3435 14.5278 9.65885 14.9923C9.31556 15.2251 9.02817 15.4061 8.82452 15.5301C8.72263 15.5922 8.64153 15.64 8.58467 15.6731C8.55624 15.6896 8.53385 15.7024 8.51794 15.7114L8.49898 15.7222L8.49324 15.7254L8.49133 15.7265L8.49061 15.7269C8.49031 15.727 8.49005 15.7272 8 14.864ZM8 14.864L8.49005 15.7272L8 16L7.50995 15.7272L8 14.864Z"></path></svg></button>
+<span style="position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 2px 6px; border-radius: 3px; background: rgba(0,0,0,.4); font-size: 12px; line-height: 16px; color: #ffffff">{{ photos }}</span>
+</div>
+<div style="flex: 1; min-width: 0">
+<a href="#" style="display: block; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; text-decoration: none">{{ item.features }}</a>
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; margin-top: 4px">
+<span style="font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.4px">{{ item.price }}</span>
+<sc-if value="{{ item.rateText }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 18px; color: #697797">{{ item.rateText }}</span></sc-if>
+</div>
+<div style="margin-top: 4px">
+<div style="display: flex; align-items: center; white-space: nowrap; margin-bottom: 2px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="{{ metroStyle }}"><path d="M0.5 11.9429V13.323H5.70833V11.9429H4.875L5.70833 8.98571L8 11.9429L10.2917 8.98571L11.125 11.9429H10.2917V13.323H15.5V11.9429H14.6667L10.9167 2.677L8 8.39427L5.08333 2.677L1.33333 11.9429H0.5Z"></path></svg>
+<span style="color: #697797">{{ item.metro }}</span>
+<span style="display: flex; align-items: center; gap: 4px; margin-left: 12px; color: #697797"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="#7683a0" style="flex: none"><path d="M8.86694 4.47456C9.83344 4.47456 10.6169 3.69604 10.6169 2.73569C10.6169 1.77534 9.83344 0.996826 8.86694 0.996826C7.90044 0.996826 7.11694 1.77534 7.11694 2.73569C7.11694 3.51341 7.63078 4.17187 8.33952 4.39419L3.94052 5.68276L2.80273 8.6529L4.67039 9.36836L5.4537 7.32356L6.5739 6.99542L3.64505 15.0032H5.77463L5.8693 14.7444L5.85254 14.7382L8.4092 7.80084L8.66739 7.0941L9.85934 8.00316H13.1972V6.00316H10.535L8.47254 4.43021C8.5993 4.45923 8.73132 4.47456 8.86694 4.47456Z"></path><path d="M11.1973 15.0032H9.19734V11.4174L8.42628 10.6463L9.18795 8.57959L11.1973 10.589V15.0032Z"></path></svg>{{ item.walk }}</span>
+</div>
+<div style="color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.address }}</div>
+</div>
+<sc-if value="{{ hasMatch }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 10px">
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #e6e9f1; overflow: hidden"><div style="{{ barStyle }}"></div></div>
+<span style="font-size: 13px; line-height: 18px; font-weight: 700; white-space: nowrap">{{ item.matchText }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ item.reason }}" hint-placeholder-val="{{ true }}">
+<div style="{{ reasonStyle }}">
+<div style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden"><b>{{ item.reasonTitle }}.</b> {{ item.reason }}</div>
+<sc-if value="{{ item.quote }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Из описания: «{{ item.quote }}»</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+<span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ item.ask }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 6px; font-size: 13px; line-height: 18px; color: #0d162e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>Уточните:</b> {{ item.ask }}</div>
+</sc-if>
+<sc-if value="{{ item.desc }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ item.desc }}</div>
+</sc-if>
 </div>
 </article></template>
 <script>
@@ -405,7 +459,7 @@ DC["Main"] = (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'] };
+    this.state = { mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h' };
   }
   renderVals() {
     // 200 реальных объявлений аренды коммерческой в СПб с cian.ru (07.12.2026), карта СПб, зум 11.
@@ -441,7 +495,7 @@ class Component extends DCLogic {
     const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
     const plural = (n, f) => n % 100 >= 11 && n % 100 <= 14 ? f[2] : n % 10 === 1 ? f[0] : n % 10 >= 2 && n % 10 <= 4 ? f[1] : f[2];
     const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
-    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers } = this.state;
+    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers, snip } = this.state;
     const B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
     const isProd = mode === 'prod', isV1 = mode === 'v1', isV2 = mode === 'v2', isV3 = mode === 'v3';
     const fact = k => { const f = X[k][0]; return { street: f[0], sep: f[1], wet: f[2], vent: f[3], power: f[4], ceil: f[5], windows: f[6], firstline: f[7], resid: f[8], floor: f[9], area: f[10], rate: f[11], vat: f[12], grace: f[13] }; };
@@ -539,7 +593,9 @@ class Component extends DCLogic {
     const allKs = P.flatMap(p => p[4]);
     const scope = selected != null ? P[selected][4] : allKs;
     let entries = [], counter = '', listNote = '', open = false, canClose = true, hasBack = false, backLabel = '', back = () => {};
-    const card = k => isProd ? { plain: true, item: base(k) } : { rich: true, item: rich(k) };
+    const wide = !isProd && snip === 'h';
+    const listW = wide ? 790 : 414, dx = wide ? 360 : 0;
+    const card = k => isProd ? { plain: true, item: base(k) } : wide ? { richH: true, item: rich(k) } : { rich: true, item: rich(k) };
     if (isProd) {
       if (selected != null) { open = true; entries = scope.map(card); counter = scope.length + ' ' + plural(scope.length, ['объявление', 'объявления', 'объявлений']); }
     } else if (isV1 || (isV3 && (step === 4 || selected != null))) {
@@ -582,7 +638,7 @@ class Component extends DCLogic {
     const reqChips = B.need.map(r => { const on = !reqOff.includes(r); return { label: REQ[r], mark: on ? '✓' : '', style: chipStyle(on), boxStyle: boxStyle(on), toggle: () => this.setState({ reqOff: on ? [...reqOff, r] : reqOff.filter(x => x !== r) }) }; });
 
     // Подсказка на карте
-    const left = open || (isV3 && step < 4 && selected == null) ? 430 : 16;
+    const left = open ? listW + 16 : (isV3 && step < 4 && selected == null) ? 430 : 16;
     let hasHint = false, hintTitle = '', hintText = '', hasLegend = false;
     if (isV1) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
     if (isV2) { hasHint = true; hintTitle = 'Процент на пине = совпадение с требованиями ' + B.gen; hintText = 'Учитываем площадь и отмеченные требования. Если продавец не указал параметр, считаем его наполовину неизвестным.'; hasLegend = true; }
@@ -632,6 +688,8 @@ class Component extends DCLogic {
     const scenOpts = SC.map(([k, label, sub]) => { const on = mode === k; return { label, sub, style: optStyle(on), radio: radio(on),
       dot: 'width: 10px; height: 10px; border-radius: 50%; background: ' + (on ? '#006cfd' : 'transparent'),
       pick: () => this.setState({ mode: k, selected: k === 'prod' ? 4 : null, step: 1, viewed: [] }) }; });
+    const snipOpts = [['h', 'Горизонтальный', 'Фото слева, как в гибридной выдаче; список шире'], ['v', 'Вертикальный', 'Как сниппет на карте сейчас, узкий список']].map(([k, label, sub]) => {
+      const on = snip === k; return { label, sub, style: optStyle(on), radio: radio(on), dot: 'width: 10px; height: 10px; border-radius: 50%; background: ' + (on ? '#006cfd' : 'transparent'), pick: () => this.setState({ snip: k }) }; });
     const modalBiz = BIZ.map(b => ({ name: b.name, style: chipStyle(b.k === biz), pick: pickBiz(b.k) }));
 
     return {
@@ -643,7 +701,12 @@ class Component extends DCLogic {
       showLayers, layerOpts, layersStyle,
       wizardOpen, stepNum, stepTitle, stepHint, stepOpts, canPrev: step > 1, prev: () => this.setState({ step: step - 1 }), canShow, showLabel, showResults: () => this.setState({ step: 4 }),
       progressStyle: 'height: 100%; width: ' + Math.round(stepNum / 3 * 100) + '%; background: #006cfd',
-      settingsOpen: settings, openSettings: () => this.setState({ settings: true }), closeSettings: () => this.setState({ settings: false }), scenOpts, modalBiz,
+      settingsOpen: settings, openSettings: () => this.setState({ settings: true }), closeSettings: () => this.setState({ settings: false }), scenOpts, modalBiz, snipOpts,
+      listStyle: 'position: absolute; top: 0; left: 0; bottom: 0; z-index: 5; width: ' + listW + 'px; max-width: calc(100% - 48px); box-sizing: border-box; background: #ffffff; border-right: 1px solid #d0d8e9; display: flex; flex-direction: column',
+      mapStyle: 'position: relative; flex: 1; min-height: 520px; overflow: hidden; background-position: ' + dx + 'px 0',
+      scenStyle: 'position: absolute; left: calc(50% + ' + (open ? listW / 2 : 0) + 'px); bottom: 20px; z-index: 6; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: #2b3348; box-shadow: 0 6px 20px rgba(13,22,46,.25); color: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; cursor: pointer; white-space: nowrap',
+      pinLayerStyle: 'position: absolute; left: ' + dx + 'px; top: 0; width: 100%; height: 100%; pointer-events: none; isolation: isolate',
+      shiftStyle: 'position: absolute; left: ' + dx + 'px; top: 0; width: 100%; height: 100%; pointer-events: none',
       scenLabel: { prod: 'как на проде', v1: 'вариант 1', v2: 'вариант 2', v3: 'вариант 3' }[mode],
     };
   }
@@ -693,6 +756,31 @@ class Component extends DCLogic {
     return { item, photoStyle, chips, hasChips: chips.length > 0, hasTier: !!item.tierLabel, hasMatch: item.match != null,
       tierPill: 'display: inline-flex; padding: 2px 8px; border-radius: 4px; font-size: 13px; line-height: 18px; font-weight: 700; background: ' + tone[0] + '; color: ' + tone[1],
       reasonStyle: 'margin-bottom: 12px; padding: 12px; border-radius: 8px; background: ' + (item.tier === 1 ? '#effaf2' : item.tier === 2 ? '#f2f7ff' : '#f6f7fa'),
+      barStyle: 'height: 100%; width: ' + (item.match || 0) + '%; border-radius: 3px; background: ' + ((item.match || 0) >= 75 ? '#1aa84a' : (item.match || 0) >= 50 ? '#006cfd' : '#97a0b8'),
+      photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
+  }
+}
+
+return Component;
+})();
+DC["RichRow"] = (() => {
+
+class Component extends DCLogic {
+  renderVals() {
+    const item = this.props.item ?? {"price": "120 000 ₽/мес.", "rateText": "24 000 ₽ за м² в год · НДС включён", "features": "ПСН ･ 60 м² ･ 1/5 этаж", "metro": "Приморская", "metroColor": "#069857", "walk": "5 мин.", "address": "Санкт-Петербург, Наличная улица, 40", "phone": "+7 981 261-50...", "photoCount": 12, "photo": "assets/photo-sheets/sheet-2.jpg", "sprite": [3, 4, 5, 5], "tier": 1, "tierLabel": "Подходит под кофейню", "reasonTitle": "Почему подходит", "reason": "Продавец указал общепит в видах деятельности. Первый этаж, вход с улицы, 60 м².", "quote": "Помещение универсального назначения: магазин, точка общественного питания, пункт выдачи, офис.", "chips": [["ok", "Вход с улицы"], ["ok", "Есть вода"], ["warn", "8 кВт, нужно от 15"], ["unk", "Вытяжка не указана"]], "match": 67, "matchText": "4 из 6 требований", "ask": "вытяжку и мощность", "desc": ""};
+    const s = item.sprite;
+    // лист 5×5 кадров 600×300: внутренняя рамка 2:1 высотой 220, обрезается по ширине карточки фото
+    const photoStyle = s ? 'position: absolute; left: ' + (-s[0] * 100) + '%; top: ' + (-s[1] * 100) + '%; width: ' + (s[2] * 100) + '%; height: ' + (s[3] * 100) + '%; max-width: none'
+      : 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover';
+    const frameStyle = s ? 'position: absolute; top: 0; left: -88px; width: 440px; height: 220px; overflow: hidden' : 'position: absolute; inset: 0';
+    const tone = { 1: ['#e5f6ea', '#127a35'], 2: ['#e6f0ff', '#005ede'], 3: ['#f3f5fa', '#697797'] }[item.tier] || ['#f3f5fa', '#697797'];
+    const IC = { ok: ['✓', '#1aa84a'], warn: ['!', '#ec6a00'], no: ['✕', '#e0322b'], unk: ['?', '#97a0b8'] };
+    const chips = (item.chips || []).map(([k, text]) => ({ text, icon: IC[k][0],
+      style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: #f3f5fa; font-size: 12px; line-height: 16px; color: #0d162e',
+      iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700' }));
+    return { item, photoStyle, frameStyle, chips, hasChips: chips.length > 0, hasTier: !!item.tierLabel, hasMatch: item.match != null,
+      tierPill: 'display: inline-flex; padding: 2px 8px; border-radius: 4px; font-size: 13px; line-height: 18px; font-weight: 700; background: ' + tone[0] + '; color: ' + tone[1],
+      reasonStyle: 'margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: ' + (item.tier === 1 ? '#effaf2' : item.tier === 2 ? '#f2f7ff' : '#f6f7fa'),
       barStyle: 'height: 100%; width: ' + (item.match || 0) + '%; border-radius: 3px; background: ' + ((item.match || 0) >= 75 ? '#1aa84a' : (item.match || 0) >= 50 ? '#006cfd' : '#97a0b8'),
       photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
   }
