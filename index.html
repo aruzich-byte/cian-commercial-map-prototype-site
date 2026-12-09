@@ -152,13 +152,20 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 </div>
 <button type="button" aria-label="Все фильтры" class="cm-more" onClick="{{ openMf }}" style="position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 8px; background: #e6f0ff; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M10 8C11.8638 8 13.4299 6.72523 13.874 5H16V3H13.874C13.4299 1.27477 11.8638 0 10 0C8.13616 0 6.57006 1.27477 6.12602 3H0V5H6.12602C6.57006 6.72523 8.13616 8 10 8ZM10 6C11.1046 6 12 5.10457 12 4C12 2.89543 11.1046 2 10 2C8.89543 2 8 2.89543 8 4C8 5.10457 8.89543 6 10 6Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/><path d="M9.87398 11H16V13H9.87398C9.42994 14.7252 7.86384 16 6 16C4.13616 16 2.57006 14.7252 2.12602 13H0V11H2.12602C2.57006 9.27477 4.13616 8 6 8C7.86384 8 9.42994 9.27477 9.87398 11ZM8 12C8 13.1046 7.10457 14 6 14C4.89543 14 4 13.1046 4 12C4 10.8954 4.89543 10 6 10C7.10457 10 8 10.8954 8 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/></svg><sc-if value="{{ hasMfBadge }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #005ede; color: #ffffff; font-size: 12px; line-height: 20px; font-weight: 700; text-align: center">{{ mfBadge }}</span></sc-if></button>
 <button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">Снять</button>
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">{{ typeLabel }}</button>
+<span style="position: relative; flex: none">
+<button type="button" class="cm-filter" aria-expanded="{{ typeOpen }}" onClick="{{ toggleType }}" style="{{ typeBtnStyle }}">{{ typeLabel }}</button>
+<sc-if value="{{ typeOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Тип помещения" style="position: absolute; top: 52px; left: 0; z-index: 12; width: 300px; box-sizing: border-box; padding: 12px; border: 1px solid #f3f5fa; border-radius: 4px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="12"><sc-if value="{{ o.sep }}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: #d0d8e9"></div></sc-if><button type="button" role="checkbox" onClick="{{ o.toggle }}" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; text-align: left; cursor: pointer"><span style="{{ o.box }}"></span>{{ o.label }}<sc-if value="{{ o.info }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #e6f0ff; color: #005ede; font-size: 11px; line-height: 12px; font-weight: 700; font-style: italic; font-family: Georgia, serif">i</span></sc-if></button></sc-for>
+<div style="height: 1px; background: #d0d8e9"></div>
+<span style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 4px; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">Жилая<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M5 3h8v8M13 3L3 13" stroke="#005ede" stroke-width="2" fill="none"/></svg></span>
+</div></sc-if>
+</span>
 <span style="position: relative; flex: none">
 <button type="button" class="cm-filter" aria-expanded="{{ priceOpen }}" onClick="{{ togglePrice }}" style="{{ priceBtnStyle }}">{{ priceLabel }}</button>
 <sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Цена" style="position: absolute; top: 52px; left: 0; z-index: 12; width: 305px; box-sizing: border-box; padding: 16px; border: 1px solid #f3f5fa; border-radius: 8px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; gap: 8px">
-<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ pf }}" onChange="{{ setPf }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">₽</span></label>
-<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ pt }}" onChange="{{ setPt }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">₽</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ pf }}" onChange="{{ setPf }}" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 28px 0 8px; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; outline: none"><span style="position: absolute; right: 8px; top: 8px; font-size: 14px; line-height: 20px; color: #0d162e; pointer-events: none">₽</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ pt }}" onChange="{{ setPt }}" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 28px 0 8px; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; outline: none"><span style="position: absolute; right: 8px; top: 8px; font-size: 14px; line-height: 20px; color: #0d162e; pointer-events: none">₽</span></label>
 </div>
 <div style="display: flex">
 <button type="button" onClick="{{ unitAll }}" style="{{ unitAllStyle }}">за всё</button>
@@ -171,8 +178,8 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <button type="button" class="cm-filter" aria-expanded="{{ areaOpen }}" onClick="{{ toggleArea }}" style="{{ areaBtnStyle }}">{{ areaLabel }}</button>
 <sc-if value="{{ areaOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Площадь" style="position: absolute; top: 52px; left: 0; z-index: 12; width: 305px; box-sizing: border-box; padding: 16px; border: 1px solid #f3f5fa; border-radius: 8px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; gap: 8px">
-<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ af }}" onChange="{{ setAf }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">м²</span></label>
-<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ at }}" onChange="{{ setAt }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">м²</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ af }}" onChange="{{ setAf }}" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 28px 0 8px; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; outline: none"><span style="position: absolute; right: 8px; top: 8px; font-size: 14px; line-height: 20px; color: #0d162e; pointer-events: none">м²</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ at }}" onChange="{{ setAt }}" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 28px 0 8px; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; outline: none"><span style="position: absolute; right: 8px; top: 8px; font-size: 14px; line-height: 20px; color: #0d162e; pointer-events: none">м²</span></label>
 </div>
 <sc-if value="{{ areaFilled }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetArea }}" style="align-self: flex-end; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; cursor: pointer">Сбросить</button></sc-if>
 </div></sc-if>
@@ -251,7 +258,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797">
 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #2d960c"></span>{{ legend1 }}</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #d9e8ff"></span>{{ legend2 }}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #697797; opacity: .45"></span>{{ legend3 }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #697797"></span>{{ legend3 }}</span>
 </div>
 </sc-if>
 </div>
@@ -341,12 +348,12 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div aria-hidden="true" onClick="{{ closeGeo }}" style="position: absolute; inset: 0"></div>
 <div role="dialog" aria-label="Адрес, метро, район" style="position: relative; display: flex; flex-direction: column; width: 1252px; max-width: calc(100% - 48px); height: 810px; max-height: calc(100% - 48px); box-sizing: border-box; padding: 32px 32px 24px; border-radius: 16px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08)">
 <button type="button" aria-label="Закрыть" onClick="{{ closeGeo }}" style="position: absolute; top: 24px; right: 24px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,.12); color: #7683a0; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button>
-<div style="display: flex; align-items: center; gap: 8px; width: 410px; height: 44px; padding: 0 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M7.14453 0.646484C3.55468 0.646484 0.644531 3.55663 0.644531 7.14648C0.644531 10.7363 3.55468 13.6465 7.14453 13.6465C8.57864 13.6465 9.90426 13.1821 10.9792 12.3954L13.9374 15.3536L15.3516 13.9394L12.3934 10.9812C13.1801 9.90622 13.6445 8.58059 13.6445 7.14648C13.6445 3.55663 10.7344 0.646484 7.14453 0.646484ZM2.64453 7.14648C2.64453 4.6612 4.65925 2.64648 7.14453 2.64648C9.62981 2.64648 11.6445 4.6612 11.6445 7.14648C11.6445 9.63177 9.62981 11.6465 7.14453 11.6465C4.65925 11.6465 2.64453 9.63177 2.64453 7.14648Z" fill-rule="evenodd" clip-rule="evenodd" fill="#7683A0"/></svg><input data-focus="geo" aria-label="Адрес, метро или район" placeholder="Адрес, метро или район" autocomplete="off" value="{{ gText }}" onInput="{{ typeGeo }}" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e"></div>
+<div style="display: flex; align-items: center; gap: 8px; width: 410px; height: 36px; padding: 0 8px; box-sizing: border-box; border: 1px solid #d3d8e1; border-radius: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M7.14453 0.646484C3.55468 0.646484 0.644531 3.55663 0.644531 7.14648C0.644531 10.7363 3.55468 13.6465 7.14453 13.6465C8.57864 13.6465 9.90426 13.1821 10.9792 12.3954L13.9374 15.3536L15.3516 13.9394L12.3934 10.9812C13.1801 9.90622 13.6445 8.58059 13.6445 7.14648C13.6445 3.55663 10.7344 0.646484 7.14453 0.646484ZM2.64453 7.14648C2.64453 4.6612 4.65925 2.64648 7.14453 2.64648C9.62981 2.64648 11.6445 4.6612 11.6445 7.14648C11.6445 9.63177 9.62981 11.6465 7.14453 11.6465C4.65925 11.6465 2.64453 9.63177 2.64453 7.14648Z" fill-rule="evenodd" clip-rule="evenodd" fill="#7683A0"/></svg><input data-focus="geo" aria-label="Адрес, метро или район" placeholder="Адрес, метро или район" autocomplete="off" value="{{ gText }}" onInput="{{ typeGeo }}" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e"></div>
 <div style="display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid #d0d8e9">
 <sc-for list="{{ geoTabs }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
-<sc-for list="{{ geoChips }}" as="c" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 14px; background: #e6f0ff; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap">{{ c.label }}<sc-if value="{{ c.drop }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Убрать" onClick="{{ c.drop }}" style="display: flex; padding: 2px; border: 0; background: transparent; color: #7683a0; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button></sc-if></span></sc-for>
+<sc-for list="{{ geoChips }}" as="c" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; box-sizing: border-box; border: 1px solid #2b77ff; border-radius: 8px; background: #e4f1ff; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap">{{ c.label }}<sc-if value="{{ c.drop }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Убрать" onClick="{{ c.drop }}" style="display: flex; padding: 2px; border: 0; background: transparent; color: #7683a0; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button></sc-if></span></sc-for>
 </div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; margin-top: 16px">
 <sc-if value="{{ gTabRegion }}" hint-placeholder-val="{{ false }}">
@@ -358,7 +365,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="margin-top: 24px; font-size: 13px; line-height: 18px; color: #97a0b8">В прототипе только объявления Санкт-Петербурга, выбор области не меняет выдачу.</div>
 </sc-if>
 <sc-if value="{{ gTabRaion }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; gap: 8px; margin-bottom: 24px"><sc-for list="{{ raionQuick }}" as="q" hint-placeholder-count="2"><button type="button" onClick="{{ q.pick }}" style="height: 36px; padding: 0 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; color: #0d162e; cursor: pointer; white-space: nowrap">{{ q.label }}</button></sc-for></div>
+<div style="display: flex; gap: 8px; margin-bottom: 24px"><sc-for list="{{ raionQuick }}" as="q" hint-placeholder-count="2"><button type="button" onClick="{{ q.pick }}" style="height: 36px; padding: 0 12px; border: 1px solid #d3d8e1; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 400; color: #0d162e; cursor: pointer; white-space: nowrap">{{ q.label }}</button></sc-for></div>
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px">
 <sc-for list="{{ raionCols }}" as="col" hint-placeholder-count="4"><div>
 <div style="font-size: 16px; line-height: 24px">{{ col.title }}</div>
@@ -372,10 +379,10 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <span>Расстояние до метро:</span>
 <span style="display: inline-flex; align-items: center; height: 36px; padding: 0 10px; border: 1px solid #d0d8e9; border-radius: 8px; font-size: 14px">пешком ▾</span>
 <span>Не более:</span>
-<input data-focus="gmin" aria-label="Минут до метро" inputmode="numeric" value="{{ gMinVal }}" onChange="{{ setGMin }}" placeholder="—" style="width: 44px; height: 36px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; text-align: center; font-family: inherit; font-size: 14px; color: #0d162e; outline: none">
+<input data-focus="gmin" aria-label="Минут до метро" inputmode="numeric" value="{{ gMinVal }}" onChange="{{ setGMin }}" placeholder="—" style="width: 44px; height: 36px; box-sizing: border-box; border: 1px solid #d3d8e1; border-radius: 4px; text-align: center; font-family: inherit; font-size: 14px; color: #0d162e; outline: none">
 <span>минут</span>
 <span style="flex: 1"></span>
-<sc-for list="{{ metroQuick }}" as="q" hint-placeholder-count="2"><button type="button" onClick="{{ q.pick }}" style="height: 36px; padding: 0 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; color: #0d162e; cursor: pointer; white-space: nowrap">{{ q.label }}</button></sc-for>
+<sc-for list="{{ metroQuick }}" as="q" hint-placeholder-count="2"><button type="button" onClick="{{ q.pick }}" style="height: 36px; padding: 0 12px; border: 1px solid #d3d8e1; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 400; color: #0d162e; cursor: pointer; white-space: nowrap">{{ q.label }}</button></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px">
 <sc-for list="{{ metroCols }}" as="col" hint-placeholder-count="5"><div>
@@ -407,17 +414,17 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 24px">
 <sc-for list="{{ mfRows }}" as="r" hint-placeholder-count="6">
 <div style="flex: none; display: flex; align-items: flex-start; gap: 40px; min-height: 28px">
-<div style="flex: none; width: 140px; min-height: 28px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px">{{ r.label }}</div>
+<div style="flex: none; width: 140px; min-height: 36px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px">{{ r.label }}</div>
 <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <sc-for list="{{ r.ctls }}" as="c" hint-placeholder-count="2">
 <sc-if value="{{ c.isChips }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ c.chips }}" as="ch" hint-placeholder-count="3"><button type="button" class="cm-mchip" onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button></sc-for></sc-if>
-<sc-if value="{{ c.isCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" onClick="{{ c.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap; cursor: pointer; {{ c.gap }}"><span style="{{ c.box }}"></span>{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.isCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" onClick="{{ c.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap; cursor: pointer; {{ c.gap }}"><span style="{{ c.box }}"></span>{{ c.label }}</button></sc-if>
 <sc-if value="{{ c.isRange }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; gap: 8px"><label style="{{ c.box }}"><span style="padding-left: 8px; font-size: 14px; line-height: 20px">от</span><input data-focus="{{ c.fa }}" inputmode="numeric" value="{{ c.vf }}" onInput="{{ c.setF }}" style="{{ c.input }}"></label><label style="{{ c.box }}"><span style="padding-left: 8px; font-size: 14px; line-height: 20px">до</span><input data-focus="{{ c.fb }}" inputmode="numeric" value="{{ c.vt }}" onInput="{{ c.setT }}" style="{{ c.input }}"></label></span></sc-if>
 <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ false }}"><label style="{{ c.box }}"><input class="cm-in" data-focus="{{ c.fk }}" placeholder="{{ c.ph }}" value="{{ c.v }}" onInput="{{ c.set }}" style="{{ c.input }}"><span style="padding-right: 8px; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">Добавить</span></label></sc-if>
 <sc-if value="{{ c.isPlain }}" hint-placeholder-val="{{ false }}"><label style="{{ c.box }}"><input data-focus="{{ c.fk }}" value="{{ c.v }}" onInput="{{ c.set }}" style="{{ c.input }}"></label></sc-if>
 <sc-if value="{{ c.isDate }}" hint-placeholder-val="{{ false }}"><span style="{{ c.box }}">За любую дату<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#0d162e" stroke-width="2" fill="none"/></svg></span></sc-if>
 <sc-if value="{{ c.isSel }}" hint-placeholder-val="{{ false }}"><span style="{{ c.box }}">{{ c.ph }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#0d162e" stroke-width="2" fill="none"/></svg></span></sc-if>
-<sc-if value="{{ c.isAmen }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, 196px); gap: 16px 20px; padding-top: 4px"><sc-for list="{{ c.amen }}" as="a" hint-placeholder-count="6"><button type="button" role="checkbox" onClick="{{ a.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; text-align: left; cursor: pointer"><span style="{{ a.box }}"></span>{{ a.label }}</button></sc-for><span style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">Вся инфраструктура<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#005ede" stroke-width="2" fill="none"/></svg></span></div></sc-if>
+<sc-if value="{{ c.isAmen }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, 196px); gap: 16px 20px; padding-top: 8px"><sc-for list="{{ c.amen }}" as="a" hint-placeholder-count="6"><button type="button" role="checkbox" onClick="{{ a.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; text-align: left; cursor: pointer"><span style="{{ a.box }}"></span>{{ a.label }}</button></sc-for><span style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">Вся инфраструктура<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#005ede" stroke-width="2" fill="none"/></svg></span></div></sc-if>
 </sc-for>
 </div>
 </div>
@@ -630,7 +637,7 @@ DC["Main"] = (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { mfOpen: false, mf: {}, mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h', dd: null, pf: '', pt: '', pu: 'all', af: '', at: '', own: false, geoOpen: false, gTab: 'raion', gR: [], gM: [], gMin: '', gText: '', sFocus: false, sText: '', sQ: '', hist: [], typ: '', f1: false, loading: false };
+    this.state = { tys: [], mfOpen: false, mf: {}, mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h', dd: null, pf: '', pt: '', pu: 'all', af: '', at: '', own: false, geoOpen: false, gTab: 'raion', gR: [], gM: [], gMin: '', gText: '', sFocus: false, sText: '', sQ: '', hist: [], typ: '', f1: false, loading: false };
   }
   renderVals() {
     // 200 реальных объявлений аренды коммерческой в СПб с cian.ru (07.12.2026), карта СПб, зум 11.
@@ -683,7 +690,9 @@ class Component extends DCLogic {
     const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
     const plural = (n, f) => n % 100 >= 11 && n % 100 <= 14 ? f[2] : n % 10 === 1 ? f[0] : n % 10 >= 2 && n % 10 <= 4 ? f[1] : f[2];
     const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
-    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers, snip, dd, pf, pt, pu, af, at, own, geoOpen, gTab, gR, gM, gMin, gText, sFocus, sText, sQ, hist, typ, f1, loading } = this.state;
+    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers, snip, dd, pf, pt, pu, af, at, own, geoOpen, gTab, gR, gM, gMin, gText, sFocus, sText, sQ, hist, typ, f1, loading, tys } = this.state;
+    const PSN = 'Помещение свободного назначения';
+    const TY = tys.length ? tys : (typ ? [typ === 'ПСН' ? PSN : typ] : []);
     const B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
     const isProd = mode === 'prod', isV1 = mode === 'v1', isV2 = mode === 'v2', isV3 = mode === 'v3';
     const fact = k => { const f = X[k][0]; return { street: f[0], sep: f[1], wet: f[2], vent: f[3], power: f[4], ceil: f[5], windows: f[6], firstline: f[7], resid: f[8], floor: f[9], area: f[10], rate: f[11], vat: f[12], grace: f[13] }; };
@@ -718,7 +727,7 @@ class Component extends DCLogic {
     const passF = k => {
       const f = fact(k);
       if (nAf != null || nAt != null) { if (f.area == null || (nAf != null && f.area < nAf) || (nAt != null && f.area > nAt)) return false; }
-      if (typ && !String(D[k][1]).startsWith(typ)) return false;
+      if (TY.length && !TY.some(n => String(D[k][1]).startsWith(n === PSN ? 'ПСН' : n))) return false;
       if (f1 && f.floor !== 1) return false;
       if (gR.length && !gR.includes(G[k][0])) return false;
       const lim = toN(gMin);
@@ -727,7 +736,7 @@ class Component extends DCLogic {
         if (v == null || (nPf != null && v < nPf) || (nPt != null && v > nPt)) return false; }
       return true;
     };
-    const fActive = nPf != null || nPt != null || nAf != null || nAt != null || !!typ || f1 || gR.length > 0 || gM.length > 0 || toN(gMin) != null;
+    const fActive = nPf != null || nPt != null || nAf != null || nAt != null || TY.length > 0 || f1 || gR.length > 0 || gM.length > 0 || toN(gMin) != null;
     const short = v => v >= 1e6 ? (Math.round(v / 1e5) / 10).toString().replace('.', ',') + ' млн' : v >= 1e3 ? Math.round(v / 1e3) + ' тыс' : String(Math.round(v));
     const PP = P.map(([n, price, x, y, ks]) => { if (!fActive) return [n, price, x, y, ks];
       const f = ks.filter(passF), m = f.map(k => { const q = fact(k); return q.rate && q.area ? q.rate * q.area / 12 : null; }).filter(Boolean);
@@ -788,7 +797,7 @@ class Component extends DCLogic {
       const act = i === selected, vw = viewed.includes(i) && !act, tn = tone(ks);
       const badge = isV2 ? Math.max(...ks.map(k => match(k).pct)) + '%' : '';
       return { x, y, count: n, price, active: act, viewed: viewed.includes(i), tone: tn, badge,
-        dotStyle: 'position: absolute; left: ' + (x - 6) + 'px; top: ' + (y - 6) + 'px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: ' + (vw ? '#cde1ff' : tn === 'works' ? '#2d960c' : '#005ede') + '; border: ' + (act ? '0' : '1px solid #ffffff') + (tn === 'other' && !act ? '; opacity: .45' : ''),
+        dotStyle: 'position: absolute; left: ' + (x - 6) + 'px; top: ' + (y - 6) + 'px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: ' + (vw ? '#cde1ff' : tn === 'works' ? '#2d960c' : tn === 'other' ? '#97a0b8' : '#005ede') + '; border: ' + (act ? '0' : '1px solid #ffffff'),
         pick: () => this.setState({ selected: i, viewed: viewed.includes(i) ? viewed : [...viewed, i] }) };
     }).filter(Boolean);
     const halos = [];
@@ -841,7 +850,7 @@ class Component extends DCLogic {
     const close = () => this.setState({ selected: null });
 
     // Шапка вариантов
-    const chipStyle = on => 'display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#006cfd' : '#d0d8e9') + '; border-radius: 16px; background: ' + (on ? '#e6f0ff' : '#ffffff') + '; color: ' + (on ? '#005ede' : '#0d162e') + '; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer';
+    const chipStyle = on => 'display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#2b77ff' : '#d3d8e1') + '; border-radius: 8px; background: ' + (on ? '#e4f1ff' : '#ffffff') + '; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap; cursor: pointer';
     const pickBiz = k => () => this.setState({ biz: k, selected: null, reqOff: [], bucket: null });
     const bizChips = BIZ.map(b => ({ name: b.name, style: chipStyle(b.k === biz), pick: pickBiz(b.k) }));
     const bizSeg = BIZ.map(b => ({ name: b.name, pick: pickBiz(b.k), style: 'height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: ' + (b.k === biz ? '#ffffff' : 'transparent') + '; box-shadow: ' + (b.k === biz ? '0 1px 4px rgba(0,0,0,.12)' : 'none') + '; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer' }));
@@ -912,7 +921,7 @@ class Component extends DCLogic {
     const priceLabel = !priceFilled ? 'Цена' : nPf != null && nPt != null ? short(nPf) + ' – ' + short(nPt) + pSuf : nPf != null ? 'от ' + short(nPf) + pSuf : 'до ' + short(nPt) + pSuf;
     const areaLabel = !areaFilled ? 'Площадь' : nAf != null && nAt != null ? num(nAf) + ' - ' + num(nAt) + ' м²' : nAf != null ? 'от ' + num(nAf) + ' м²' : 'до ' + num(nAt) + ' м²';
     const fBtn = (open, filled) => 'display: flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid ' + (open ? '#3686ff' : '#d0d8e9') + '; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer';
-    const seg = (on, side) => 'position: relative; z-index: ' + (on ? 2 : 1) + '; flex: 1; height: 44px; padding: 10px 16px; box-sizing: border-box; border: 1px solid ' + (on ? '#3686ff' : '#d0d8e9') + '; ' + (side === 'l' ? 'margin-right: -1px; border-radius: 8px 0 0 8px' : 'border-radius: 0 8px 8px 0') + '; background: ' + (on ? '#e6f0ff' : '#ffffff') + '; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; cursor: pointer';
+    const seg = (on, side) => 'position: relative; z-index: ' + (on ? 2 : 1) + '; flex: 1; height: 36px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#2b77ff' : '#d3d8e1') + '; ' + (side === 'l' ? 'margin-right: -1px; border-radius: 8px 0 0 8px' : 'border-radius: 0 8px 8px 0') + '; background: ' + (on ? '#e6f0ff' : '#ffffff') + '; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; cursor: pointer';
     const setNum = key => e => this.setState({ [key]: (e && e.target ? e.target.value : '').replace(/[^\d.,]/g, '') });
     const filterVals = {
       ddOpen: !!dd, closeDd: () => this.setState({ dd: null }),
@@ -925,7 +934,10 @@ class Component extends DCLogic {
       resetPrice: () => this.setState({ pf: '', pt: '' }), resetArea: () => this.setState({ af: '', at: '' }),
       own, toggleOwn: () => this.setState({ own: !own }), ownMark: '',
       ownBox: boxStyle(own),
-      typeLabel: typ || (isProd || isV3 ? 'Офис' : 'Все типы'), searchBorder: (isV1 || isV2) ? '#006cfd' : '#d0d8e9',
+      typeLabel: TY.length ? (TY[0] === PSN ? 'ПСН' : TY[0]) + (TY.length > 1 ? ' +' + (TY.length - 1) : '') : (isProd || isV3 ? 'Офис' : 'Все типы'),
+      typeOpen: dd === 'type', toggleType: () => this.setState({ dd: dd === 'type' ? null : 'type' }), typeBtnStyle: fBtn(dd === 'type', tys.length > 0),
+      typeOpts: ['Офис', 'Торговая площадь', 'Склад', PSN, 'Общепит', 'Производство', 'Автосервис', 'Здание', 'Бытовые услуги', 'Арендный бизнес', 'Готовый бизнес', 'Коммерческая земля'].map(n => { const on = TY.includes(n);
+        return { label: n, box: boxStyle(on), info: n === 'Арендный бизнес' || n === 'Готовый бизнес', sep: n === 'Коммерческая земля', toggle: () => this.setState({ tys: on ? TY.filter(x => x !== n) : [...TY, n], typ: '', selected: null }) }; }), searchBorder: (isV1 || isV2) ? '#006cfd' : '#d0d8e9',
     };
 
     // Поисковая строка: разбор запроса
@@ -948,7 +960,7 @@ class Component extends DCLogic {
       text = String(text || '').trim();
       if (!text) { this.setState({ sFocus: false }); return; }
       const r = parse(text);
-      const patch = { sQ: text, sText: text, sFocus: false, typ: r.typ, f1: r.f1, gR: r.gR, gM: r.gM, gMin: r.gMin, selected: null, loading: true, hist: [text, ...hist.filter(h => h !== text)].slice(0, 3) };
+      const patch = { sQ: text, sText: text, sFocus: false, typ: r.typ, tys: [], f1: r.f1, gR: r.gR, gM: r.gM, gMin: r.gMin, selected: null, loading: true, hist: [text, ...hist.filter(h => h !== text)].slice(0, 3) };
       if (r.biz) { patch.biz = r.biz; if (mode === 'prod') patch.mode = 'v1'; patch.reqOff = []; }
       this.setState(patch);
       setTimeout(() => this.setState({ loading: false }), 700);
@@ -987,7 +999,7 @@ class Component extends DCLogic {
       typeSearch: e => this.setState({ sText: e && e.target ? e.target.value : '' }),
       searchKey: e => { if (e && e.key === 'Enter') submit(e.target.value); if (e && e.key === 'Escape') this.setState({ sFocus: false }); },
       submitSearch: () => submit(sText), clearText: () => this.setState({ sText: '' }),
-      hasQuery: !!sQ, clearQuery: () => this.setState({ sQ: '', sText: '', typ: '', f1: false, gR: [], gM: [], gMin: '' }),
+      hasQuery: !!sQ, clearQuery: () => this.setState({ sQ: '', sText: '', typ: '', tys: [], f1: false, gR: [], gM: [], gMin: '' }),
       fieldText: sQ || ((isV1 || isV2) ? '' : 'Что ищете?'),
       fieldTextStyle: 'flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: ' + (sQ ? '#0d162e' : '#697797') + '; white-space: nowrap; overflow: hidden; text-overflow: ellipsis',
       loading, notLoading: !loading,
@@ -1015,11 +1027,12 @@ class Component extends DCLogic {
       'Производство': [MPUR, MFL, MPK, ['Состояние', ['m:Типовой ремонт|' + MREP]], ['Кран', ['m:Кран-балка|Козловой кран|Мостовой кран|Ж/д кран']], ['Ворота', ['m:Докового типа|На нулевой отметке|На пандусе']], MHEAT, ['Лифт', ['m:Пассажирский|Грузовой|Тельфер']],
         ['Тип здания', ['m:Административное здание|Многофункциональный комплекс|Помещение свободного назначения|Жилое здание|Прочее']], MYR, MAM, ...MT1, ...MT2],
     };
-    const mfType = MCFG[typ] ? typ : typ === 'Общепит' ? 'ПСН' : (isProd || isV3) ? 'Офис' : 'ПСН';
+    const t1 = TY.length === 1 ? (TY[0] === PSN ? 'ПСН' : TY[0]) : '';
+    const mfType = MCFG[t1] ? t1 : ['Общепит', 'Автосервис', 'Бытовые услуги'].includes(t1) ? 'ПСН' : (isProd || isV3) ? 'Офис' : 'ПСН';
     const mset = (k, v) => this.setState({ mf: { ...mf, [k]: v } });
-    const mChip = on => 'display: inline-flex; align-items: center; height: 28px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#3686ff' : '#d0d8e9') + '; border-radius: 4px; background: ' + (on ? '#e6f0ff' : '#ffffff') + '; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap; cursor: pointer';
-    const mBox = 'display: flex; align-items: center; height: 28px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 4px; background: #ffffff; overflow: hidden';
-    const mInput = 'flex: 1; min-width: 0; height: 26px; padding: 4px 8px; box-sizing: border-box; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e';
+    const mChip = on => 'display: inline-flex; align-items: center; height: 36px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#2b77ff' : '#d3d8e1') + '; border-radius: 8px; background: ' + (on ? '#e4f1ff' : '#ffffff') + '; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap; cursor: pointer';
+    const mBox = 'display: flex; align-items: center; height: 36px; box-sizing: border-box; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; overflow: hidden';
+    const mInput = 'flex: 1; min-width: 0; height: 34px; padding: 4px 8px; box-sizing: border-box; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e';
     const AMEN = ['Автомойка', 'Кафе', 'Салон красоты', 'Автосервис', 'Кинотеатр', 'Складские помещения'];
     let mfi = 0;
     const mkCtl = (label, spec, first) => {
@@ -1117,7 +1130,8 @@ class Component extends DCLogic {
     const price = this.props.price ?? '720 тыс', multi = n > 1, tone = this.props.tone || '', badge = this.props.badge || '';
     const chip = multi || !!badge;
     const bg = active ? '#005ede' : viewed ? '#e1e6f4' : '#ffffff';
-    const border = active ? '#005ede' : viewed ? '#d0d8e9' : '#d9e8ff';
+    const border = active ? '#005ede' : tone === 'works' ? '#2d960c' : tone === 'fit' ? '#3686ff' : viewed ? '#d0d8e9' : '#d9e8ff';
+    const bw = !active && tone === 'works' ? 2 : 1;
     const text = active ? '#ffffff' : viewed ? '#697797' : '#0d162e';
     const cBg = active ? '#d9e8ff' : tone === 'works' ? '#2d960c' : tone === 'fit' ? '#d9e8ff' : tone === 'other' ? '#697797' : '#005ede';
     const cFg = active ? '#005ede' : tone === 'fit' ? '#005ede' : '#ffffff';
@@ -1127,8 +1141,8 @@ class Component extends DCLogic {
       priceText: (multi ? 'от ' : '') + price,
       aria: (multi ? n + ' объявл., от ' : '') + price + ' в месяц',
       pick: () => this.props.onPick && this.props.onPick(),
-      rootStyle: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; z-index: ' + (active ? 3 : 1) + '; transform: translate(-50%, -36px);' + (tone === 'other' && !active ? ' opacity: .45;' : '') + ' display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; font-family: Lato, Arial, sans-serif',
-      balloonStyle: 'position: relative; display: inline-flex; align-items: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 8px 0 ' + (chip ? 3 : 7) + 'px; border: 1px solid ' + border + '; border-radius: 16px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.08); background: ' + bg,
+      rootStyle: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; z-index: ' + (active ? 3 : 1) + '; transform: translate(-50%, -36px);' + ' display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; font-family: Lato, Arial, sans-serif',
+      balloonStyle: 'position: relative; display: inline-flex; align-items: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 ' + (9 - bw) + 'px 0 ' + (chip ? 4 - bw : 8 - bw) + 'px; border: ' + bw + 'px solid ' + border + '; border-radius: 16px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.08); background: ' + bg,
       countStyle: 'display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 4px; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; background: ' + cBg + '; color: ' + cFg,
       dotStyle: 'position: absolute; top: 30px; left: 50%; width: 12px; height: 12px; margin-left: -6px; box-sizing: border-box; border-radius: 50%; background: ' + (viewed ? '#cde1ff' : '#005ede') + '; border: ' + (active ? '0' : '1px solid #ffffff') + '; pointer-events: none',
       priceStyle: 'font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; color: ' + text,
