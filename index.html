@@ -25,31 +25,30 @@ a{color:#005ede}a:hover{color:#0d162e}
 </head>
 <body>
 <div id="app"></div>
-<template data-dc="FilterBar"><div style="background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e">
-<div style="display: flex; flex-wrap: wrap; row-gap: 12px; max-width: 1376px; min-width: 704px; margin: 0 auto; padding: 20px 16px; box-sizing: border-box">
-<div style="display: flex; align-items: center; gap: 12px">
-<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">{{ f }}</button>
-</sc-for>
-<label style="display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap">
-<input type="checkbox" style="appearance: none; -webkit-appearance: none; margin: 0; width: 20px; height: 20px; box-sizing: border-box; background: #ffffff; border: 2px solid #d0d8e9; border-radius: 4px; cursor: pointer">
-<span style="font-size: 14px; line-height: 20px; color: #0d162e">От собственника</span>
-</label>
+<template data-dc="FilterBar"><div style="position: relative; z-index: 10; background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; color: #0d162e">
+
+<div style="position: relative; z-index: 12; display: flex; align-items: center; gap: 12px; padding: 16px 60px; box-sizing: border-box">
+<div style="flex: 1 1 0; min-width: 160px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; box-sizing: border-box; border: 1px solid {{ searchBorder }}; border-radius: 8px; background: #ffffff; overflow: hidden">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M7.14453 0.646484C3.55468 0.646484 0.644531 3.55663 0.644531 7.14648C0.644531 10.7363 3.55468 13.6465 7.14453 13.6465C8.57864 13.6465 9.90426 13.1821 10.9792 12.3954L13.9374 15.3536L15.3516 13.9394L12.3934 10.9812C13.1801 9.90622 13.6445 8.58059 13.6445 7.14648C13.6445 3.55663 10.7344 0.646484 7.14453 0.646484ZM2.64453 7.14648C2.64453 4.6612 4.65925 2.64648 7.14453 2.64648C9.62981 2.64648 11.6445 4.6612 11.6445 7.14648C11.6445 9.63177 9.62981 11.6465 7.14453 11.6465C4.65925 11.6465 2.64453 9.63177 2.64453 7.14648Z" fill-rule="evenodd" clip-rule="evenodd" fill="#7683A0"/></svg>
+
+<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ searchPlaceholder }}</span>
 </div>
-<div style="display: flex; align-items: center; flex: 1 1 520px; margin-left: 12px; min-width: 0">
-<div style="position: relative; flex: 1; min-width: 0; height: 36px">
-<span style="position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; width: 32px; height: 36px; padding: 0 8px; box-sizing: border-box; color: #006cfd; pointer-events: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.14648 0.646484C3.55663 0.646484 0.646484 3.55663 0.646484 7.14648C0.646484 10.7363 3.55663 13.6465 7.14648 13.6465C8.58059 13.6465 9.90622 13.1821 10.9812 12.3954L13.9394 15.3536L15.3536 13.9394L12.3954 10.9812C13.1821 9.90622 13.6465 8.58059 13.6465 7.14648C13.6465 3.55663 10.7363 0.646484 7.14648 0.646484ZM2.64648 7.14648C2.64648 4.6612 4.6612 2.64648 7.14648 2.64648C9.63177 2.64648 11.6465 4.6612 11.6465 7.14648C11.6465 9.63177 9.63177 11.6465 7.14648 11.6465C4.6612 11.6465 2.64648 9.63177 2.64648 7.14648Z"></path></svg></span>
-<input aria-label="Название БЦ, адрес" placeholder="Название БЦ, адрес" class="cm-geo" style="width: 100%; height: 36px; box-sizing: border-box; padding: 3px 196px 3px 32px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #17203a; outline: none">
-<span style="position: absolute; right: 0; top: 0; height: 36px; display: flex; align-items: center">
-<button type="button" style="padding: 0 10px; border: 1px solid transparent; background: none; font-family: inherit; font-size: 14px; line-height: 16px; font-weight: 700; color: #005ede; cursor: pointer">Регион</button>
-<span aria-hidden="true" style="width: 1px; height: 12px; background: #c0c9dd"></span>
-<button type="button" style="padding: 0 10px; border: 1px solid transparent; background: none; font-family: inherit; font-size: 14px; line-height: 16px; font-weight: 700; color: #005ede; cursor: pointer">Район</button>
-<span aria-hidden="true" style="width: 1px; height: 12px; background: #c0c9dd"></span>
-<button type="button" style="padding: 0 10px; border: 1px solid transparent; background: none; font-family: inherit; font-size: 14px; line-height: 16px; font-weight: 700; color: #005ede; cursor: pointer">Метро</button>
+<button type="button" aria-label="Все фильтры" class="cm-more" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 8px; background: #e6f0ff; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M10 8C11.8638 8 13.4299 6.72523 13.874 5H16V3H13.874C13.4299 1.27477 11.8638 0 10 0C8.13616 0 6.57006 1.27477 6.12602 3H0V5H6.12602C6.57006 6.72523 8.13616 8 10 8ZM10 6C11.1046 6 12 5.10457 12 4C12 2.89543 11.1046 2 10 2C8.89543 2 8 2.89543 8 4C8 5.10457 8.89543 6 10 6Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/><path d="M9.87398 11H16V13H9.87398C9.42994 14.7252 7.86384 16 6 16C4.13616 16 2.57006 14.7252 2.12602 13H0V11H2.12602C2.57006 9.27477 4.13616 8 6 8C7.86384 8 9.42994 9.27477 9.87398 11ZM8 12C8 13.1046 7.10457 14 6 14C4.89543 14 4 13.1046 4 12C4 10.8954 4.89543 10 6 10C7.10457 10 8 10.8954 8 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/></svg></button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">Снять</button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">{{ typeLabel }}</button>
+<span style="position: relative; flex: none">
+<button type="button" class="cm-filter" aria-expanded="{{ priceOpen }}" onClick="{{ togglePrice }}" style="{{ priceBtnStyle }}">{{ priceLabel }}</button>
+
+</div></sc-if>
 </span>
-</div>
-<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; margin-left: 12px; padding: 8px 12px; box-sizing: border-box; border: 1px solid transparent; border-radius: 8px; background: #ffffff; color: #005ede; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.92985 2.98057C3.30651 2.98057 2 4.2751 2 5.86045C2 7.98029 3.47642 9.98125 5.18121 11.5522C6.01024 12.3161 6.84355 12.9324 7.47135 13.3583C7.67187 13.4943 7.85044 13.6102 8 13.7046C8.14955 13.6102 8.32812 13.4943 8.52864 13.3583C9.15645 12.9324 9.98976 12.3161 10.8188 11.5522C12.5236 9.98125 14 7.98029 14 5.86045C14 4.2751 12.6935 2.98057 11.0701 2.98057C10.1422 2.98057 9.31684 3.40329 8.77912 4.06511L8 5.02403L7.22088 4.06511C6.68316 3.40329 5.85776 2.98057 4.92985 2.98057ZM8 14.864C7.50995 15.7272 7.50968 15.727 7.50939 15.7269L7.50867 15.7265L7.50675 15.7254L7.50102 15.7222L7.48206 15.7114C7.46615 15.7024 7.44376 15.6896 7.41532 15.6731C7.35847 15.64 7.27737 15.5922 7.17548 15.5301C6.97183 15.4061 6.68444 15.2251 6.34114 14.9923C5.65645 14.5278 4.73976 13.8507 3.81879 13.0021C2.02358 11.3479 0 8.84707 0 5.86045C0 3.17093 2.2124 1 4.92985 1C6.09012 1 7.15776 1.3959 8 2.05749C8.84224 1.3959 9.90988 1 11.0701 1C13.7876 1 16 3.17093 16 5.86045C16 8.84707 13.9764 11.3479 12.1812 13.0021C11.2602 13.8507 10.3435 14.5278 9.65885 14.9923C9.31556 15.2251 9.02817 15.4061 8.82452 15.5301C8.72263 15.5922 8.64153 15.64 8.58467 15.6731C8.55624 15.6896 8.53385 15.7024 8.51794 15.7114L8.49898 15.7222L8.49324 15.7254L8.49133 15.7265L8.49061 15.7269C8.49031 15.727 8.49005 15.7272 8 14.864ZM8 14.864L8.49005 15.7272L8 16L7.50995 15.7272L8 14.864Z"></path></svg>Сохранить поиск</button>
-</div>
+<span style="position: relative; flex: none">
+<button type="button" class="cm-filter" aria-expanded="{{ areaOpen }}" onClick="{{ toggleArea }}" style="{{ areaBtnStyle }}">{{ areaLabel }}</button>
+
+</div></sc-if>
+</span>
+<button type="button" role="checkbox" aria-checked="{{ own }}" onClick="{{ toggleOwn }}" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; white-space: nowrap; cursor: pointer"><span style="{{ ownBox }}">{{ ownMark }}</span>От собственника</button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M8 8.57153C9.10457 8.57153 10 7.6761 10 6.57153C10 5.46696 9.10457 4.57153 8 4.57153C6.89543 4.57153 6 5.46696 6 6.57153C6 7.6761 6.89543 8.57153 8 8.57153Z" fill="#212C46"/><path d="M15 6.66667C15 12 8 16 8 16C8 16 1 12 1 6.66667C1 2.98477 4.13401 0 8 0C11.866 0 15 2.98477 15 6.66667ZM13 6.66667C13 8.48079 11.7696 10.3147 10.1207 11.8851C9.3601 12.6094 8.59182 13.1997 8 13.6159C7.40818 13.1997 6.6399 12.6094 5.87931 11.8851C4.23038 10.3147 3 8.48079 3 6.66667C3 4.18017 5.1455 2 8 2C10.8545 2 13 4.18017 13 6.66667Z" fill-rule="evenodd" clip-rule="evenodd" fill="#212C46"/></svg>Адрес, метро, район</button>
+<button type="button" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; white-space: nowrap; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4.92985 2.48057C3.30651 2.48057 2 3.7751 2 5.36045C2 7.48029 3.47642 9.48125 5.18121 11.0522C6.01024 11.8161 6.84355 12.4324 7.47135 12.8583C7.67187 12.9943 7.85044 13.1102 8 13.2046C8.14955 13.1102 8.32812 12.9943 8.52864 12.8583C9.15645 12.4324 9.98976 11.8161 10.8188 11.0522C12.5236 9.48125 14 7.48029 14 5.36045C14 3.7751 12.6935 2.48057 11.0701 2.48057C10.1422 2.48057 9.31684 2.90329 8.77912 3.56511L8 4.52403L7.22088 3.56511C6.68316 2.90329 5.85776 2.48057 4.92985 2.48057ZM8 14.364C7.50995 15.2272 7.50968 15.227 7.50939 15.2269L7.50867 15.2265L7.50675 15.2254L7.50102 15.2222L7.48206 15.2114C7.46615 15.2024 7.44376 15.1896 7.41532 15.1731C7.35847 15.14 7.27737 15.0922 7.17548 15.0301C6.97183 14.9061 6.68444 14.7251 6.34114 14.4923C5.65645 14.0278 4.73976 13.3507 3.81879 12.5021C2.02358 10.8479 0 8.34707 0 5.36045C0 2.67093 2.2124 0.5 4.92985 0.5C6.09012 0.5 7.15776 0.895898 8 1.55749C8.84224 0.895898 9.90988 0.5 11.0701 0.5C13.7876 0.5 16 2.67093 16 5.36045C16 8.34707 13.9764 10.8479 12.1812 12.5021C11.2602 13.3507 10.3435 14.0278 9.65885 14.4923C9.31556 14.7251 9.02817 14.9061 8.82452 15.0301C8.72263 15.0922 8.64153 15.14 8.58467 15.1731C8.55624 15.1896 8.53385 15.2024 8.51794 15.2114L8.49898 15.2222L8.49324 15.2254L8.49133 15.2265L8.49061 15.2269C8.49031 15.227 8.49005 15.2272 8 14.364ZM8 14.364L8.49005 15.2272L8 15.5L7.50995 15.2272L8 14.364Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0468FF"/></svg>Сохранить поиск</button>
 </div>
 </div></template><template data-dc="Header"><header style="height: 120px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e; position: relative; z-index: 10">
 <div style="display: flex; align-items: center; height: 67px; padding: 0 52px; gap: 8px">
@@ -100,42 +99,66 @@ a{color:#005ede}a:hover{color:#0d162e}
 </div>
 </article></template><template data-dc="Main"><div style="display: flex; flex-direction: column; height: 100vh; min-height: 700px; background: #ffffff; font-family: Lato, Arial, sans-serif">
 <dc-import name="Header" hint-size="100%,120px"></dc-import>
-<sc-if value="{{ showProdBar }}" hint-placeholder-val="{{ true }}"><dc-import name="FilterBar" hint-size="100%,77px"></dc-import></sc-if>
+<div style="position: relative; z-index: 10; background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; color: #0d162e">
+<sc-if value="{{ ddOpen }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" onClick="{{ closeDd }}" style="position: fixed; inset: 0; z-index: 11"></div></sc-if>
+<div style="position: relative; z-index: 12; display: flex; align-items: center; gap: 12px; padding: 16px 60px; box-sizing: border-box">
+<div style="flex: 1 1 0; min-width: 160px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; box-sizing: border-box; border: 1px solid {{ searchBorder }}; border-radius: 8px; background: #ffffff; overflow: hidden">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M7.14453 0.646484C3.55468 0.646484 0.644531 3.55663 0.644531 7.14648C0.644531 10.7363 3.55468 13.6465 7.14453 13.6465C8.57864 13.6465 9.90426 13.1821 10.9792 12.3954L13.9374 15.3536L15.3516 13.9394L12.3934 10.9812C13.1801 9.90622 13.6445 8.58059 13.6445 7.14648C13.6445 3.55663 10.7344 0.646484 7.14453 0.646484ZM2.64453 7.14648C2.64453 4.6612 4.65925 2.64648 7.14453 2.64648C9.62981 2.64648 11.6445 4.6612 11.6445 7.14648C11.6445 9.63177 9.62981 11.6465 7.14453 11.6465C4.65925 11.6465 2.64453 9.63177 2.64453 7.14648Z" fill-rule="evenodd" clip-rule="evenodd" fill="#7683A0"/></svg>
+<sc-if value="{{ hasBiz }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 8px; border-radius: 4px; background: #e6f0ff; color: #005ede; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap">{{ bizName }}<button type="button" aria-label="Сбросить" onClick="{{ clearBiz }}" style="display: flex; padding: 2px; border: 0; background: transparent; color: #005ede; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button></span></sc-if>
+<span style="flex: 1; min-width: 0; font-size: 16px; line-height: 24px; color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ searchPlaceholder }}</span>
+</div>
+<button type="button" aria-label="Все фильтры" class="cm-more" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 14px; box-sizing: border-box; border: 0; border-radius: 8px; background: #e6f0ff; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M10 8C11.8638 8 13.4299 6.72523 13.874 5H16V3H13.874C13.4299 1.27477 11.8638 0 10 0C8.13616 0 6.57006 1.27477 6.12602 3H0V5H6.12602C6.57006 6.72523 8.13616 8 10 8ZM10 6C11.1046 6 12 5.10457 12 4C12 2.89543 11.1046 2 10 2C8.89543 2 8 2.89543 8 4C8 5.10457 8.89543 6 10 6Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/><path d="M9.87398 11H16V13H9.87398C9.42994 14.7252 7.86384 16 6 16C4.13616 16 2.57006 14.7252 2.12602 13H0V11H2.12602C2.57006 9.27477 4.13616 8 6 8C7.86384 8 9.42994 9.27477 9.87398 11ZM8 12C8 13.1046 7.10457 14 6 14C4.89543 14 4 13.1046 4 12C4 10.8954 4.89543 10 6 10C7.10457 10 8 10.8954 8 12Z" fill-rule="evenodd" clip-rule="evenodd" fill="#006CFD"/></svg></button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">Снять</button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer">{{ typeLabel }}</button>
+<span style="position: relative; flex: none">
+<button type="button" class="cm-filter" aria-expanded="{{ priceOpen }}" onClick="{{ togglePrice }}" style="{{ priceBtnStyle }}">{{ priceLabel }}</button>
+<sc-if value="{{ priceOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Цена" style="position: absolute; top: 52px; left: 0; z-index: 12; width: 305px; box-sizing: border-box; padding: 16px; border: 1px solid #f3f5fa; border-radius: 8px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px">
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ pf }}" onChange="{{ setPf }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">₽</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ pt }}" onChange="{{ setPt }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">₽</span></label>
+</div>
+<div style="display: flex">
+<button type="button" onClick="{{ unitAll }}" style="{{ unitAllStyle }}">за всё</button>
+<button type="button" onClick="{{ unitM2 }}" style="{{ unitM2Style }}">за м²</button>
+</div>
+<sc-if value="{{ priceFilled }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetPrice }}" style="align-self: flex-end; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; cursor: pointer">Сбросить</button></sc-if>
+</div></sc-if>
+</span>
+<span style="position: relative; flex: none">
+<button type="button" class="cm-filter" aria-expanded="{{ areaOpen }}" onClick="{{ toggleArea }}" style="{{ areaBtnStyle }}">{{ areaLabel }}</button>
+<sc-if value="{{ areaOpen }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Площадь" style="position: absolute; top: 52px; left: 0; z-index: 12; width: 305px; box-sizing: border-box; padding: 16px; border: 1px solid #f3f5fa; border-radius: 8px; background: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px">
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="от" placeholder="от" inputmode="numeric" value="{{ af }}" onChange="{{ setAf }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">м²</span></label>
+<label style="position: relative; flex: 1; min-width: 0"><input class="cm-in" aria-label="до" placeholder="до" inputmode="numeric" value="{{ at }}" onChange="{{ setAt }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 8px 32px 8px 12px; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; outline: none"><span style="position: absolute; right: 12px; top: 10px; font-size: 16px; line-height: 24px; color: #0d162e; pointer-events: none">м²</span></label>
+</div>
+<sc-if value="{{ areaFilled }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetArea }}" style="align-self: flex-end; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; cursor: pointer">Сбросить</button></sc-if>
+</div></sc-if>
+</span>
+<button type="button" role="checkbox" aria-checked="{{ own }}" onClick="{{ toggleOwn }}" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; white-space: nowrap; cursor: pointer"><span style="{{ ownBox }}">{{ ownMark }}</span>От собственника</button>
+<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M8 8.57153C9.10457 8.57153 10 7.6761 10 6.57153C10 5.46696 9.10457 4.57153 8 4.57153C6.89543 4.57153 6 5.46696 6 6.57153C6 7.6761 6.89543 8.57153 8 8.57153Z" fill="#212C46"/><path d="M15 6.66667C15 12 8 16 8 16C8 16 1 12 1 6.66667C1 2.98477 4.13401 0 8 0C11.866 0 15 2.98477 15 6.66667ZM13 6.66667C13 8.48079 11.7696 10.3147 10.1207 11.8851C9.3601 12.6094 8.59182 13.1997 8 13.6159C7.40818 13.1997 6.6399 12.6094 5.87931 11.8851C4.23038 10.3147 3 8.48079 3 6.66667C3 4.18017 5.1455 2 8 2C10.8545 2 13 4.18017 13 6.66667Z" fill-rule="evenodd" clip-rule="evenodd" fill="#212C46"/></svg>Адрес, метро, район</button>
+<button type="button" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; white-space: nowrap; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4.92985 2.48057C3.30651 2.48057 2 3.7751 2 5.36045C2 7.48029 3.47642 9.48125 5.18121 11.0522C6.01024 11.8161 6.84355 12.4324 7.47135 12.8583C7.67187 12.9943 7.85044 13.1102 8 13.2046C8.14955 13.1102 8.32812 12.9943 8.52864 12.8583C9.15645 12.4324 9.98976 11.8161 10.8188 11.0522C12.5236 9.48125 14 7.48029 14 5.36045C14 3.7751 12.6935 2.48057 11.0701 2.48057C10.1422 2.48057 9.31684 2.90329 8.77912 3.56511L8 4.52403L7.22088 3.56511C6.68316 2.90329 5.85776 2.48057 4.92985 2.48057ZM8 14.364C7.50995 15.2272 7.50968 15.227 7.50939 15.2269L7.50867 15.2265L7.50675 15.2254L7.50102 15.2222L7.48206 15.2114C7.46615 15.2024 7.44376 15.1896 7.41532 15.1731C7.35847 15.14 7.27737 15.0922 7.17548 15.0301C6.97183 14.9061 6.68444 14.7251 6.34114 14.4923C5.65645 14.0278 4.73976 13.3507 3.81879 12.5021C2.02358 10.8479 0 8.34707 0 5.36045C0 2.67093 2.2124 0.5 4.92985 0.5C6.09012 0.5 7.15776 0.895898 8 1.55749C8.84224 0.895898 9.90988 0.5 11.0701 0.5C13.7876 0.5 16 2.67093 16 5.36045C16 8.34707 13.9764 10.8479 12.1812 12.5021C11.2602 13.3507 10.3435 14.0278 9.65885 14.4923C9.31556 14.7251 9.02817 14.9061 8.82452 15.0301C8.72263 15.0922 8.64153 15.14 8.58467 15.1731C8.55624 15.1896 8.53385 15.2024 8.51794 15.2114L8.49898 15.2222L8.49324 15.2254L8.49133 15.2265L8.49061 15.2269C8.49031 15.227 8.49005 15.2272 8 14.364ZM8 14.364L8.49005 15.2272L8 15.5L7.50995 15.2272L8 14.364Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0468FF"/></svg>Сохранить поиск</button>
+</div>
+
 <sc-if value="{{ isV1 }}" hint-placeholder-val="{{ false }}">
-<div style="background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e">
-<div style="display: flex; align-items: center; gap: 12px; max-width: 1376px; margin: 0 auto; padding: 20px 16px 12px; box-sizing: border-box">
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Снять</button>
-<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; box-sizing: border-box; border: 1px solid #006cfd; border-radius: 8px; background: #ffffff">
-<span style="display: flex; color: #006cfd"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.14648 0.646484C3.55663 0.646484 0.646484 3.55663 0.646484 7.14648C0.646484 10.7363 3.55663 13.6465 7.14648 13.6465C8.58059 13.6465 9.90622 13.1821 10.9812 12.3954L13.9394 15.3536L15.3536 13.9394L12.3954 10.9812C13.1821 9.90622 13.6465 8.58059 13.6465 7.14648C13.6465 3.55663 10.7363 0.646484 7.14648 0.646484ZM2.64648 7.14648C2.64648 4.6612 4.6612 2.64648 7.14648 2.64648C9.63177 2.64648 11.6465 4.6612 11.6465 7.14648C11.6465 9.63177 9.63177 11.6465 7.14648 11.6465C4.6612 11.6465 2.64648 9.63177 2.64648 7.14648Z"></path></svg></span>
-<sc-if value="{{ hasBiz }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 8px; border-radius: 4px; background: #e6f0ff; color: #005ede; font-weight: 700; white-space: nowrap">{{ bizName }}<button type="button" aria-label="Сбросить" onClick="{{ clearBiz }}" style="display: flex; padding: 2px; border: 0; background: transparent; color: #005ede; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button></span></sc-if>
-<span style="color: #7683a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ searchPlaceholder }}</span>
-</div>
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Цена</button><button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Площадь</button><button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Ещё фильтры</button>
-</div>
-<div style="display: flex; align-items: center; gap: 8px; max-width: 1376px; margin: 0 auto; padding: 0 16px 16px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 60px 16px; box-sizing: border-box; font-size: 14px; line-height: 20px">
 <span style="margin-right: 4px; color: #697797">Что открываете?</span>
 <sc-for list="{{ bizChips }}" as="b" hint-placeholder-count="5"><button type="button" class="cm-chip" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.name }}</button></sc-for>
 </div>
-</div>
 </sc-if>
 <sc-if value="{{ isV2 }}" hint-placeholder-val="{{ false }}">
-<div style="background: #ffffff; border-bottom: 1px solid #d0d8e9; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e">
-<div style="display: flex; align-items: center; gap: 12px; max-width: 1376px; margin: 0 auto; padding: 20px 16px 12px; box-sizing: border-box">
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Снять</button>
-<span style="margin-left: 4px; color: #697797; white-space: nowrap">Под что ищете</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 0 60px 12px; box-sizing: border-box; font-size: 14px; line-height: 20px">
+<span style="color: #697797; white-space: nowrap">Под что ищете</span>
 <div style="display: flex; padding: 2px; border-radius: 8px; background: #f3f5fa">
 <sc-for list="{{ bizSeg }}" as="b" hint-placeholder-count="5"><button type="button" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.name }}</button></sc-for>
 </div>
-<span style="flex: 1"></span>
-<button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Цена</button><button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Площадь</button><button type="button" class="cm-filter" style="display: flex; align-items: center; justify-content: center; height: 36px; padding: 8px 12px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: transparent; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer">Ещё фильтры</button>
 </div>
-<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 1376px; margin: 0 auto; padding: 0 16px 16px; box-sizing: border-box">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 60px 16px; box-sizing: border-box; font-size: 14px; line-height: 20px">
 <span style="margin-right: 4px; color: #697797">{{ reqTitle }}</span>
 <sc-for list="{{ reqChips }}" as="r" hint-placeholder-count="6"><button type="button" class="cm-chip" onClick="{{ r.toggle }}" style="{{ r.style }}"><span style="{{ r.boxStyle }}">{{ r.mark }}</span>{{ r.label }}</button></sc-for>
 <span style="margin-left: 4px; font-size: 13px; color: #97a0b8">Снимите то, что для вас не важно</span>
 </div>
-</div>
 </sc-if>
+</div>
 <div class="cm-map" style="{{ mapStyle }}">
 
 <div aria-hidden="true" style="{{ shiftStyle }}">
@@ -427,7 +450,11 @@ document.querySelectorAll('template[data-dc]').forEach(t => TPL[t.dataset.dc] = 
 DC["FilterBar"] = (() => {
 
 class Component extends DCLogic {
-  renderVals() { return { filters: ['Снять', 'Офис', 'Цена', 'Площадь', 'Ещё фильтры'] }; }
+  renderVals() {
+    const b = 'display: flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid #d0d8e9; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer';
+    return { searchBorder: '#d0d8e9', searchPlaceholder: 'Что ищете?', typeLabel: 'Офис', priceLabel: 'Цена', areaLabel: 'Площадь', priceBtnStyle: b, areaBtnStyle: b, own: false, ownMark: '',
+      ownBox: 'display: inline-flex; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: 2px solid #d0d8e9; background: #ffffff' };
+  }
 }
 
 return Component;
@@ -459,7 +486,7 @@ DC["Main"] = (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h' };
+    this.state = { mode: 'v1', biz: 'coffee', selected: null, viewed: [], settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h', dd: null, pf: '', pt: '', pu: 'all', af: '', at: '', own: false };
   }
   renderVals() {
     // 200 реальных объявлений аренды коммерческой в СПб с cian.ru (07.12.2026), карта СПб, зум 11.
@@ -495,7 +522,7 @@ class Component extends DCLogic {
     const num = n => String(Math.round(n * 10) / 10).replace('.', ',');
     const plural = (n, f) => n % 100 >= 11 && n % 100 <= 14 ? f[2] : n % 10 === 1 ? f[0] : n % 10 >= 2 && n % 10 <= 4 ? f[1] : f[2];
     const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
-    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers, snip } = this.state;
+    const { mode, biz, selected, viewed, settings, reqOff, step, bucket, pri, layers, snip, dd, pf, pt, pu, af, at, own } = this.state;
     const B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
     const isProd = mode === 'prod', isV1 = mode === 'v1', isV2 = mode === 'v2', isV3 = mode === 'v3';
     const fact = k => { const f = X[k][0]; return { street: f[0], sep: f[1], wet: f[2], vent: f[3], power: f[4], ceil: f[5], windows: f[6], firstline: f[7], resid: f[8], floor: f[9], area: f[10], rate: f[11], vat: f[12], grace: f[13] }; };
@@ -524,6 +551,21 @@ class Component extends DCLogic {
     const v3fit = k => tag(k).tier <= 2 && (step < 3 || inBucket(k));
     const v3rank = k => (3 - tag(k).tier) * 10 + pri.filter(p => priOk(p, fact(k))).length * 3 + tag(k).score / 20;
 
+    // Фильтры строки: цена (за всё в месяц или за м² в год) и площадь
+    const toN = v => { const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : null; };
+    const nPf = toN(pf), nPt = toN(pt), nAf = toN(af), nAt = toN(at);
+    const passF = k => {
+      const f = fact(k);
+      if (nAf != null || nAt != null) { if (f.area == null || (nAf != null && f.area < nAf) || (nAt != null && f.area > nAt)) return false; }
+      if (nPf != null || nPt != null) { const v = f.rate == null ? null : pu === 'all' ? (f.area == null ? null : f.rate * f.area / 12) : f.rate;
+        if (v == null || (nPf != null && v < nPf) || (nPt != null && v > nPt)) return false; }
+      return true;
+    };
+    const fActive = nPf != null || nPt != null || nAf != null || nAt != null;
+    const short = v => v >= 1e6 ? (Math.round(v / 1e5) / 10).toString().replace('.', ',') + ' млн' : v >= 1e3 ? Math.round(v / 1e3) + ' тыс' : String(Math.round(v));
+    const PP = P.map(([n, price, x, y, ks]) => { if (!fActive) return [n, price, x, y, ks];
+      const f = ks.filter(passF), m = f.map(k => { const q = fact(k); return q.rate && q.area ? q.rate * q.area / 12 : null; }).filter(Boolean);
+      return [f.length, f.length ? (m.length ? short(Math.min(...m)) : price) : price, x, y, f]; });
     const base = (k) => { const r = D[k]; return { price: r[0], features: r[1], metro: r[2], metroColor: r[3] || '#697797', walk: r[4], address: r[5], phone: r[6], photoCount: r[7], photo: SHEETS[r[8]], sprite: [r[9], r[10], 5, 5] }; };
     const rich = (k) => {
       const f = fact(k), t = tag(k), it = base(k);
@@ -574,24 +616,25 @@ class Component extends DCLogic {
       return best === 1 ? 'works' : best === 2 ? 'fit' : 'other';
     };
     let total = 0;
-    const pins = P.map(([n, price, x, y, ks], i) => {
+    const pins = PP.map(([n, price, x, y, ks], i) => {
+      if (!n) return null;
       total += n;
       const act = i === selected, vw = viewed.includes(i) && !act, tn = tone(ks);
       const badge = isV2 ? Math.max(...ks.map(k => match(k).pct)) + '%' : '';
       return { x, y, count: n, price, active: act, viewed: viewed.includes(i), tone: tn, badge,
         dotStyle: 'position: absolute; left: ' + (x - 7) + 'px; top: ' + (y - 7) + 'px; width: 14px; height: 14px; border-radius: 50%; background: ' + (tn === 'works' ? '#1aa84a' : '#0468ff') + '; transform: scale(' + (act ? '.5' : '1') + ')' + (vw || tn === 'other' ? '; opacity: .45' : ''),
         pick: () => this.setState({ selected: i, viewed: viewed.includes(i) ? viewed : [...viewed, i] }) };
-    });
+    }).filter(Boolean);
     const halos = [];
-    if (isV3 && step >= 2) P.forEach(([n, , x, y, ks]) => {
+    if (isV3 && step >= 2) PP.forEach(([n, , x, y, ks]) => {
       const w = ks.filter(k => tag(k).tier === 1 || tag(k).reco).length, r = ks.filter(k => fact(k).resid === 1).length;
       if (layers.includes('works') && w) { const s = 36 + w * 14; halos.push({ style: 'position: absolute; left: ' + (x - s / 2) + 'px; top: ' + (y - s / 2) + 'px; width: ' + s + 'px; height: ' + s + 'px; border-radius: 50%; background: rgba(26,168,74,.22); border: 1px solid rgba(26,168,74,.45)' }); }
       if (layers.includes('resid') && r) { const s = 60 + r * 16; halos.push({ style: 'position: absolute; left: ' + (x - s / 2) + 'px; top: ' + (y - s / 2) + 'px; width: ' + s + 'px; height: ' + s + 'px; border-radius: 50%; background: rgba(124,77,255,.12); border: 1px dashed rgba(124,77,255,.4)' }); }
     });
 
     // Список
-    const allKs = P.flatMap(p => p[4]);
-    const scope = selected != null ? P[selected][4] : allKs;
+    const allKs = PP.flatMap(p => p[4]);
+    const scope = selected != null ? PP[selected][4] : allKs;
     let entries = [], counter = '', listNote = '', open = false, canClose = true, hasBack = false, backLabel = '', back = () => {};
     const wide = !isProd && snip === 'h';
     const listW = wide ? 790 : 414, dx = wide ? 360 : 0;
@@ -692,10 +735,34 @@ class Component extends DCLogic {
       const on = snip === k; return { label, sub, style: optStyle(on), radio: radio(on), dot: 'width: 10px; height: 10px; border-radius: 50%; background: ' + (on ? '#006cfd' : 'transparent'), pick: () => this.setState({ snip: k }) }; });
     const modalBiz = BIZ.map(b => ({ name: b.name, style: chipStyle(b.k === biz), pick: pickBiz(b.k) }));
 
+
+    // Строка фильтров
+    const fmtIn = v => v == null ? '' : Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const priceFilled = nPf != null || nPt != null, areaFilled = nAf != null || nAt != null;
+    const pSuf = pu === 'm2' ? ' ₽/м²' : ' ₽';
+    const priceLabel = !priceFilled ? 'Цена' : nPf != null && nPt != null ? short(nPf) + ' – ' + short(nPt) + pSuf : nPf != null ? 'от ' + short(nPf) + pSuf : 'до ' + short(nPt) + pSuf;
+    const areaLabel = !areaFilled ? 'Площадь' : nAf != null && nAt != null ? num(nAf) + ' - ' + num(nAt) + ' м²' : nAf != null ? 'от ' + num(nAf) + ' м²' : 'до ' + num(nAt) + ' м²';
+    const fBtn = (open, filled) => 'display: flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 8px 16px; box-sizing: border-box; border: 1px solid ' + (open ? '#3686ff' : '#d0d8e9') + '; border-radius: 8px; background: #ffffff; color: #0d162e; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer';
+    const seg = (on, side) => 'position: relative; z-index: ' + (on ? 2 : 1) + '; flex: 1; height: 44px; padding: 10px 16px; box-sizing: border-box; border: 1px solid ' + (on ? '#3686ff' : '#d0d8e9') + '; ' + (side === 'l' ? 'margin-right: -1px; border-radius: 8px 0 0 8px' : 'border-radius: 0 8px 8px 0') + '; background: ' + (on ? '#e6f0ff' : '#ffffff') + '; font-family: inherit; font-size: 16px; line-height: 24px; color: #0d162e; cursor: pointer';
+    const setNum = key => e => this.setState({ [key]: (e && e.target ? e.target.value : '').replace(/[^\d.,]/g, '') });
+    const filterVals = {
+      ddOpen: !!dd, closeDd: () => this.setState({ dd: null }),
+      priceOpen: dd === 'price', areaOpen: dd === 'area',
+      togglePrice: () => this.setState({ dd: dd === 'price' ? null : 'price' }), toggleArea: () => this.setState({ dd: dd === 'area' ? null : 'area' }),
+      priceBtnStyle: fBtn(dd === 'price', priceFilled), areaBtnStyle: fBtn(dd === 'area', areaFilled), priceLabel, areaLabel, priceFilled, areaFilled,
+      pf: fmtIn(nPf), pt: fmtIn(nPt), af: nAf == null ? '' : num(nAf), at: nAt == null ? '' : num(nAt),
+      setPf: setNum('pf'), setPt: setNum('pt'), setAf: setNum('af'), setAt: setNum('at'),
+      unitAll: () => this.setState({ pu: 'all' }), unitM2: () => this.setState({ pu: 'm2' }), unitAllStyle: seg(pu === 'all', 'l'), unitM2Style: seg(pu === 'm2', 'r'),
+      resetPrice: () => this.setState({ pf: '', pt: '' }), resetArea: () => this.setState({ af: '', at: '' }),
+      own, toggleOwn: () => this.setState({ own: !own }), ownMark: own ? '✓' : '',
+      ownBox: 'display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: 2px solid ' + (own ? '#006cfd' : '#d0d8e9') + '; background: ' + (own ? '#006cfd' : '#ffffff') + '; color: #ffffff; font-size: 12px; line-height: 14px; font-weight: 700',
+      typeLabel: isProd || isV3 ? 'Офис' : 'Все типы', searchBorder: (isV1 || isV2) ? '#006cfd' : '#d0d8e9',
+    };
     return {
+      ...filterVals,
       isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
       total: total + ' ' + plural(total, ['объект', 'объекта', 'объектов']) + ' списком',
-      hasBiz: !!biz, bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4 }), searchPlaceholder: 'Например, кофейня, ПВЗ или салон',
+      hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4 }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
       bizChips, bizSeg, reqChips, reqTitle: 'Требования ' + B.gen + ':',
       hasHint, hintTitle, hintText, hintStyle, hasLegend, legend1: legend[0], legend2: legend[1], legend3: legend[2],
       showLayers, layerOpts, layersStyle,
