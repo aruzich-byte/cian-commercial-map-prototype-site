@@ -257,7 +257,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <sc-if value="{{ hasLegend }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797">
 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #2d960c"></span>{{ legend1 }}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #d9e8ff"></span>{{ legend2 }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 2px solid #3686ff; background: #d9e8ff"></span>{{ legend2 }}</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #697797"></span>{{ legend3 }}</span>
 </div>
 </sc-if>
@@ -788,6 +788,7 @@ class Component extends DCLogic {
         it.fitTone = m.pct >= 75 ? 'ok' : m.pct >= 50 ? 're' : 'low';
         it.fit = t.past ? 'Здесь уже работал похожий бизнес' : t.reco ? 'Продавец сдаёт под ' + B.acc : m.pct >= 75 ? 'Подходит под ' + B.acc : m.pct >= 50 ? 'Можно доработать под ' + B.acc : 'Мало что совпадает';
         it.matchText = m.ok + ' из ' + m.total + ' требований';
+        if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
         it.desc = '';
         return it;
       }
@@ -795,6 +796,7 @@ class Component extends DCLogic {
       it.fitTone = t.tier === 1 ? 'ok' : t.tier === 2 ? 're' : 'low';
       it.fit = t.past ? 'Здесь уже работал похожий бизнес' : t.spec ? 'Продавец сдаёт под ' + B.acc : t.tier === 1 ? 'Подходит под ' + B.acc : t.tier === 2 ? 'Можно переделать под ' + B.acc : gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : 'Мало данных о помещении';
       it.desc = it.quote ? '' : it.desc;
+      if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
       if (isV3) {
         const got = PRI.filter(p => pri.includes(p[0]) && priOk(p[0], f)).map(p => lc(p[1]));
         if (got.length) it.matchText = 'ваше: ' + got.join(', ');
@@ -813,7 +815,7 @@ class Component extends DCLogic {
       const best = Math.min(...pool.map(k => tag(k).tier));
       return best === 1 ? 'works' : best === 2 ? 'fit' : 'other';
     };
-    let total = 0;
+    let total = 0, listN = null;
     const pins = PP.map(([n, price, x, y, ks], i) => {
       if (!n) return null;
       total += n;
@@ -856,6 +858,7 @@ class Component extends DCLogic {
         g.slice(0, lim).forEach(k => entries.push(card(k)));
         if (g.length > lim) entries.push({ more: 'И ещё ' + (g.length - lim) + ' ' + plural(g.length - lim, ['помещение', 'помещения', 'помещений']) + ' ниже по выдаче' });
       });
+      if (isV3 && selected == null) listN = ks.length;
       counter = ks.length + ' ' + plural(ks.length, ['помещение', 'помещения', 'помещений']) + (selected != null ? ' в этом здании' : isV3 ? ' под ' + B.acc : ' в выдаче');
       listNote = isV3 ? 'Отсортировано по вашим ответам: сначала то, что подходит лучше' : 'Сначала помещения, где такой бизнес уже работал или его разрешает продавец';
       canClose = selected != null;
@@ -914,6 +917,8 @@ class Component extends DCLogic {
       stepHint = B.hint;
       stepOpts = B.buckets.map((b, i) => { const on = bucket === i + 1; return { label: b[2], sub: b[3], mark: '', boxStyle: radio(on), style: optStyle(on),
         count: allKs.filter(k => tag(k).tier <= 2 && fact(k).area >= b[0] && fact(k).area <= b[1]).length + ' шт.', pick: () => this.setState({ bucket: i + 1, step: 3 }) }; });
+      stepOpts.push({ label: 'Пока не знаю', sub: 'Покажем все подходящие, площадь уточните потом', mark: '', boxStyle: radio(false), style: optStyle(false),
+        count: allKs.filter(k => tag(k).tier <= 2).length + ' шт.', pick: () => this.setState({ bucket: null, step: 3 }) });
     } else if (step === 3) {
       stepTitle = 'Что для вас важнее всего?';
       stepHint = 'Можно выбрать несколько. Поднимем такие помещения выше и объясним, почему они подходят.';
@@ -957,7 +962,7 @@ class Component extends DCLogic {
       resetPrice: () => this.setState({ pf: '', pt: '' }), resetArea: () => this.setState({ af: '', at: '' }),
       own, toggleOwn: () => this.setState({ own: !own }), ownMark: '',
       ownBox: boxStyle(own),
-      typeLabel: TY.length ? (TY[0] === PSN ? 'ПСН' : TY[0]) + (TY.length > 1 ? ' +' + (TY.length - 1) : '') : (isProd || isV3 ? 'Офис' : 'Все типы'),
+      typeLabel: TY.length ? (TY[0] === PSN ? 'ПСН' : TY[0]) + (TY.length > 1 ? ' +' + (TY.length - 1) : '') : (isProd ? 'Офис' : 'Все типы'),
       typeOpen: dd === 'type', toggleType: () => this.setState({ dd: dd === 'type' ? null : 'type' }), typeBtnStyle: fBtn(dd === 'type', tys.length > 0),
       typeOpts: ['Офис', 'Торговая площадь', 'Склад', PSN, 'Общепит', 'Производство', 'Автосервис', 'Здание', 'Бытовые услуги', 'Арендный бизнес', 'Готовый бизнес', 'Коммерческая земля'].map(n => { const on = TY.includes(n);
         return { label: n, box: boxStyle(on), info: n === 'Арендный бизнес' || n === 'Готовый бизнес', sep: n === 'Коммерческая земля', toggle: () => this.setState({ tys: on ? TY.filter(x => x !== n) : [...TY, n], typ: '', selected: null }) }; }), searchBorder: (isV1 || isV2) ? '#006cfd' : '#d0d8e9',
@@ -1051,7 +1056,7 @@ class Component extends DCLogic {
         ['Тип здания', ['m:Административное здание|Многофункциональный комплекс|Помещение свободного назначения|Жилое здание|Прочее']], MYR, MAM, ...MT1, ...MT2],
     };
     const t1 = TY.length === 1 ? (TY[0] === PSN ? 'ПСН' : TY[0]) : '';
-    const mfType = MCFG[t1] ? t1 : ['Общепит', 'Автосервис', 'Бытовые услуги'].includes(t1) ? 'ПСН' : (isProd || isV3) ? 'Офис' : 'ПСН';
+    const mfType = MCFG[t1] ? t1 : ['Общепит', 'Автосервис', 'Бытовые услуги'].includes(t1) ? 'ПСН' : isProd ? 'Офис' : 'ПСН';
     const mset = (k, v) => this.setState({ mf: { ...mf, [k]: v } });
     const mChip = on => 'display: inline-flex; align-items: center; height: 36px; padding: 0 12px; box-sizing: border-box; border: 1px solid ' + (on ? '#2b77ff' : '#d3d8e1') + '; border-radius: 8px; background: ' + (on ? '#e4f1ff' : '#ffffff') + '; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap; cursor: pointer';
     const mBox = 'display: flex; align-items: center; height: 36px; box-sizing: border-box; border: 1px solid #d3d8e1; border-radius: 4px; background: #ffffff; overflow: hidden';
@@ -1154,7 +1159,7 @@ class Component extends DCLogic {
     return {
       ...filterVals, ...searchVals, ...geoVals, ...allVals,
       isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
-      total: total + ' ' + plural(total, ['объект', 'объекта', 'объектов']) + ' списком',
+      total: (listN ?? total) + ' ' + plural(listN ?? total, ['объект', 'объекта', 'объектов']) + ' списком',
       hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4 }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
       bizChips, bizSeg, reqChips, reqTitle: 'Требования ' + B.gen + ':',
       hasHint, hintTitle, hintText, hintStyle, hasLegend, legend1: legend[0], legend2: legend[1], legend3: legend[2],
