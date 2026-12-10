@@ -1126,7 +1126,17 @@ class Component extends DCLogic {
           amLink: amAll ? 'Свернуть' : 'Вся инфраструктура', amChev: amAll ? 'transform: rotate(180deg)' : '', amToggle: () => this.setState({ amAll: !amAll }) }; }
       return base;
     };
-    const mfRows = mfOpen ? MCFG[mfType].map(([label, specs]) => ({ label, ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) })) : [];
+    // Пресет бизнеса виден и в модалке: тип, площадь и требования связаны с теми же фильтрами, что в строке
+    const presetRows = !mfOpen ? [] : [
+      { label: 'Тип помещения', ctls: [{ isChips: true, isCb: false, isRange: false, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: '',
+        chips: ['Офис', 'Торговая площадь', 'Склад', PSN, 'Общепит', 'Бытовые услуги', 'Производство', 'Автосервис'].map(n => { const on = TY.includes(n);
+          return { label: n === PSN ? 'ПСН' : n, style: mChip(on), pick: () => this.setState({ tys: on ? TY.filter(x => x !== n) : [...TY, n], typ: '', selected: null }) }; }) }] },
+      { label: 'Площадь, м²', ctls: [{ isChips: false, isCb: false, isRange: true, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: '',
+        box: mBox + '; width: 80px', input: mInput, fa: 'mfaf', fb: 'mfat', vf: af || '', vt: at || '', setF: setNum('af'), setT: setNum('at') }] },
+      ...(isV2 ? [{ label: 'Требования ' + B.gen, ctls: B.need.map((r, i) => { const on = !reqOff.includes(r);
+        return { isChips: false, isCb: true, isRange: false, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: 'margin-right: 8px',
+          label: REQ[r], box: boxStyle(on), toggle: () => this.setState({ reqOff: on ? [...reqOff, r] : reqOff.filter(x => x !== r) }) }; }) }] : [])];
+    const mfRows = mfOpen ? presetRows.concat(MCFG[mfType].map(([label, specs]) => ({ label, ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) }))) : [];
     const mfCount = Object.keys(mf).filter(key => { const v = mf[key]; return !/\|txt$/.test(key) || /^Номер/.test(key) ? v && (typeof v !== 'object' || Object.values(v).some(Boolean)) && v !== 'Неважно' : false; }).length + (f1 ? 1 : 0);
     const allVals = {
       mfOpen, mfRows, mfTitle: 'Ещё фильтры', mfSub: mfType,
