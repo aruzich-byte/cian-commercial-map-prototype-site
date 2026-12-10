@@ -671,7 +671,8 @@ class Component extends DCLogic {
     const PSN = 'Помещение свободного назначения';
     const TY = tys.length ? tys : (typ ? [typ === 'ПСН' ? PSN : typ] : []);
     const B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
-    const isProd = mode === 'prod', isV1 = mode === 'v1', isV2 = mode === 'v2', isV3 = mode === 'v3';
+    // Вариант 1 = бывшие 1 и 2: требования бизнеса как фильтры + выдача, разделённая на «подходит» и «почти»
+    const isProd = mode === 'prod', isV1 = false, isV2 = mode === 'v1' || mode === 'v2', isV3 = mode === 'v3';
     const fact = k => { const f = X[k][0]; return { street: f[0], sep: f[1], wet: f[2], vent: f[3], power: f[4], ceil: f[5], windows: f[6], firstline: f[7], resid: f[8], floor: f[9], area: f[10], rate: f[11], vat: f[12], grace: f[13] }; };
     const tag = k => { const t = X[k][1][bi]; return { tier: t[0], score: t[1], past: !!t[2], reco: !!t[3], spec: !!t[4], quote: t[5] }; };
     const req = (r, f) => {
@@ -693,6 +694,10 @@ class Component extends DCLogic {
       const pct = Math.round(100 * (ok + 0.3 * unk) / parts.length);
       return { pct, ok, total: parts.length, unk: rs.map((p, i) => p[0] === 'unk' ? active[i] : null).filter(Boolean), parts };
     };
+    // Группа в объединённом варианте: 1 подходит, 2 почти, 3 не показываем
+    const grp = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length, no = m.parts.some(p => p[0] === 'no');
+      if ((t.tier === 1 && !no) || (m.pct >= 75 && !bad)) return 1;
+      return (m.pct >= 50 || t.tier === 1) ? 2 : 3; };
     const rates = D.map((_, k) => fact(k).rate).filter(Boolean).sort((a, b) => a - b), median = rates[Math.floor(rates.length / 2)];
     const priOk = (p, f) => p === 'traffic' ? (f.firstline === 1 || f.windows === 1 || f.street === 1) : p === 'resid' ? f.resid === 1 : p === 'ready' ? (f.wet === 1 && (f.vent === 1 || (f.power || 0) >= 10)) : (f.rate || 1e12) <= median;
     const inBucket = k => { if (!bucket) return true; const b = B.buckets[bucket - 1], a = fact(k).area; return a != null && a >= b[0] && a <= b[1]; };
@@ -768,7 +773,7 @@ class Component extends DCLogic {
         if (v == null || (nPf != null && v < nPf) || (nPt != null && v > nPt)) return false; }
       return mfPass(k) && bizOk(k);
     };
-    const bizOk = k => isProd ? true : isV2 ? match(k).pct >= 50 : tag(k).tier <= 2;
+    const bizOk = k => isProd ? true : isV2 ? grp(k) <= 2 : tag(k).tier <= 2;
     const fActive = !isProd || mfAny || nPf != null || nPt != null || nAf != null || nAt != null || TY.length > 0 || f1 || gR.length > 0 || gM.length > 0 || toN(gMin) != null;
     const short = v => v >= 1e6 ? (Math.round(v / 1e5) / 10).toString().replace('.', ',') + ' млн' : v >= 1e3 ? Math.round(v / 1e3) + ' тыс' : String(Math.round(v));
     const PP = P.map(([n, price, x, y, ks]) => { if (!fActive) return [n, price, x, y, ks];
@@ -789,12 +794,13 @@ class Component extends DCLogic {
       it.matchText = '';
       it.quote = (t.past || t.spec || t.reco) ? t.quote : '';
       if (isV2) {
-        const m = match(k);
-        it.fitTone = m.pct >= 75 ? 'ok' : m.pct >= 50 ? 're' : 'low';
-        it.good = m.pct >= 75;
-        it.fit = t.past ? 'Здесь уже работал похожий бизнес' : t.reco ? 'Продавец сдаёт под ' + B.acc : m.pct >= 75 ? 'Подходит под ' + B.acc : m.pct >= 50 ? 'Можно доработать под ' + B.acc : 'Мало что совпадает';
-        it.matchText = m.ok + ' из ' + m.total + ' требований';
-        if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
+        const m = match(k), gr = grp(k);
+        it.fitTone = gr === 1 ? 'ok' : gr === 2 ? 're' : 'low';
+        it.good = gr === 1;
+        // Вердикт уже в заголовке группы: в сниппете причина и сколько требований совпало
+        const why = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Продавец указал подходящее назначение' : t.reco ? 'Продавец пишет, что подойдёт под ' + B.acc : '';
+        const cnt = m.ok + ' из ' + m.total + ' требований';
+        if (why) { it.fit = why; it.matchText = cnt; } else it.fit = 'Совпадает ' + cnt;
         it.desc = '';
         return it;
       }
@@ -802,7 +808,7 @@ class Component extends DCLogic {
       it.fitTone = t.tier === 1 ? 'ok' : t.tier === 2 ? 're' : 'low';
       it.good = t.tier === 1;
       // Вердикт уже в заголовке группы: в сниппете только причина, если она что-то добавляет
-      it.fit = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Подходящее назначение указано в объявлении' : t.tier === 3 && gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : '';
+      it.fit = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Продавец указал подходящее назначение' : t.tier === 3 && gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : '';
       it.desc = it.quote ? '' : it.desc;
       if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
       if (isV3) {
@@ -816,7 +822,7 @@ class Component extends DCLogic {
     // Пины
     const tone = (ks) => {
       if (isProd) return '';
-      if (isV2) { const best = Math.max(...ks.map(k => match(k).pct)); return best >= 75 ? 'works' : best >= 50 ? 'fit' : 'other'; }
+      if (isV2) { const best = Math.min(...ks.map(grp)); return best === 1 ? 'works' : best === 2 ? 'fit' : 'other'; }
       if (isV3 && step < 2) return '';
       const pool = isV3 ? ks.filter(v3fit) : ks;
       if (!pool.length) return 'other';
@@ -858,15 +864,18 @@ class Component extends DCLogic {
       if (selected != null) { open = true; entries = scope.map(card); counter = scope.length + ' ' + plural(scope.length, ['объявление', 'объявления', 'объявлений']); }
       else if (sQ || fActive) { open = true; canClose = false; entries = allKs.slice(0, 40).map(card); counter = allKs.length + ' ' + plural(allKs.length, ['объявление', 'объявления', 'объявлений']) + (sQ ? ' по запросу «' + sQ + '»' : '');
         if (allKs.length > 40) entries.push({ more: 'Показаны первые 40' }); if (!allKs.length) listNote = 'Ничего не нашлось. Попробуйте убрать часть фильтров.'; }
-    } else if (isV1 || (isV3 && (step === 4 || selected != null))) {
+    } else if (isV2 || (isV3 && (step === 4 || selected != null))) {
       open = true;
       let ks = scope;
       if (isV3) ks = scope.filter(v3fit).sort((a, b) => v3rank(b) - v3rank(a));
-      const T = [[1, 'Подходит под ' + B.acc, 'Похожий бизнес уже работал или продавец указал этот вид деятельности', '#effaf2'],
+      const T = isV2 ? [[1, 'Подходит под ' + B.acc, 'Совпадают отмеченные требования, или такой бизнес здесь уже работал', ''],
+        [2, 'Почти подходит', 'Чего-то не хватает или продавец не указал: в карточке видно, что уточнить', '']]
+        : [[1, 'Подходит под ' + B.acc, 'Похожий бизнес уже работал или продавец указал этот вид деятельности', '#effaf2'],
         [2, 'Можно переделать', 'Сейчас под другое, но площадь, этаж и вход подходят', '#f2f7ff'],
         [3, 'Остальные помещения', 'Не хватает важных параметров или мало данных', '#f6f7fa']];
+      const tierOf = k => isV2 ? grp(k) : tag(k).tier, rankOf = k => isV2 ? match(k).pct * 10 + tag(k).score / 10 : tag(k).score;
       T.forEach(([tier, title, sub, bg]) => {
-        const g = ks.filter(k => tag(k).tier === tier).sort((a, b) => tag(b).score - tag(a).score);
+        const g = ks.filter(k => tierOf(k) === tier).sort((a, b) => rankOf(b) - rankOf(a));
         if (!g.length) return;
         entries.push({ head: true, like: tier === 1, title: title + ' · ' + g.length, sub, headStyle: 'margin-top: 12px; padding: 0 4px' });
         const lim = tier === 3 && selected == null ? 4 : 40;
@@ -875,18 +884,9 @@ class Component extends DCLogic {
       });
       if (isV3 && selected == null) listN = ks.length;
       counter = ks.length + ' ' + plural(ks.length, ['помещение', 'помещения', 'помещений']) + (selected != null ? ' в этом здании' : isV3 ? ' под ' + B.acc : ' в выдаче');
-      listNote = isV3 ? 'Отсортировано по вашим ответам: сначала то, что подходит лучше' : 'Сначала помещения, где такой бизнес уже работал или его разрешает продавец';
+      listNote = isV3 ? 'Отсортировано по вашим ответам: сначала то, что подходит лучше' : 'Учитываем площадь и отмеченные требования ' + B.gen;
       canClose = selected != null;
       if (isV3) { hasBack = true; backLabel = selected != null ? '← К подборке' : '← Изменить ответы'; back = () => this.setState(selected != null ? { selected: null } : { step: 3 }); canClose = false; }
-    } else if (isV2) {
-      open = true;
-      const ks = scope.slice().sort((a, b) => match(b).pct - match(a).pct);
-      const lim = selected == null ? 25 : 60;
-      entries = ks.slice(0, lim).map(card);
-      if (ks.length > lim) entries.push({ more: 'Показаны ' + lim + ' лучших из ' + ks.length });
-      counter = ks.length + ' ' + plural(ks.length, ['помещение', 'помещения', 'помещений']) + (selected != null ? ' в этом здании' : '');
-      listNote = 'Сначала помещения, где совпадает больше требований ' + B.gen;
-      canClose = selected != null;
     }
     const close = () => this.setState({ selected: null });
 
@@ -903,9 +903,9 @@ class Component extends DCLogic {
     const left = open ? listW + 16 : (isV3 && step < 4 && selected == null) ? 430 : 16;
     let hasHint = false, hintTitle = '', hintText = '', hasLegend = false;
     if (isV1) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
-    if (isV2) { hasHint = true; hintTitle = 'Показываем помещения, где совпадает хотя бы половина требований ' + B.gen; hintText = 'Учитываем площадь и отмеченные требования. Снимите лишние, чтобы увидеть больше.'; hasLegend = true; }
+    if (isV2) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
     const hintStyle = 'position: absolute; bottom: 84px; left: ' + left + 'px; z-index: 4; width: 340px; box-sizing: border-box; padding: 12px 16px; border-radius: 8px; background: rgba(255,255,255,.96); box-shadow: 0 5px 10px rgba(0,0,0,.1); font-size: 14px; line-height: 20px; color: #0d162e';
-    const legend = isV2 ? ['Совпадает почти всё', 'Без значка: совпадает больше половины', ''] : ['Подходит', 'Без значка: можно переделать', ''];
+    const legend = isV2 ? ['Подходит', 'Без значка: почти подходит', ''] : ['Подходит', 'Без значка: можно переделать', ''];
 
     // Слои (вариант 3)
     const showLayers = isV3 && step >= 2;
@@ -946,10 +946,9 @@ class Component extends DCLogic {
 
     // Настройки
     const SC = [['prod', 'Как сейчас на проде', 'Поиск по типу помещения и обычные сниппеты'],
-      ['v1', 'Вариант 1. «Что открываете?»', 'Поиск по типу бизнеса. Выдача делится на «подходит», «можно переделать» и «остальные», сниппеты объясняют почему'],
-      ['v2', 'Вариант 2. Требования бизнеса', 'Бизнес раскрывается в требования: вода, вытяжка, кВт, вход. Их можно снять. В выдаче только то, где совпадает больше половины требований, в сниппете что уточнить'],
-      ['v3', 'Вариант 3. Помощник подбора', 'Три шага с подсказками. Карта сужается по ходу ответов, слои показывают, где такой бизнес уже был и где рядом жильё']];
-    const scenOpts = SC.map(([k, label, sub]) => { const on = mode === k; return { label, sub, style: optStyle(on), radio: radio(on),
+      ['v1', 'Вариант 1. Бизнес и его требования', 'Выбираете бизнес, он раскрывается в требования: вода, вытяжка, кВт, вход. Лишние можно снять. Выдача делится на «подходит» и «почти подходит», в сниппете что уточнить'],
+      ['v3', 'Вариант 2. Помощник подбора', 'Три шага с подсказками. Карта сужается по ходу ответов, слои показывают, где такой бизнес уже был и где рядом жильё']];
+    const scenOpts = SC.map(([k, label, sub]) => { const on = mode === k || (k === 'v1' && mode === 'v2'); return { label, sub, style: optStyle(on), radio: radio(on),
       dot: 'display: none',
       pick: () => this.setState({ mode: k, selected: k === 'prod' ? 4 : null, step: 1, viewed: [] }) }; });
     const snipOpts = [['h', 'Горизонтальный', 'Фото слева, как в гибридной выдаче; список шире'], ['v', 'Вертикальный', 'Как сниппет на карте сейчас, узкий список']].map(([k, label, sub]) => {
@@ -1195,7 +1194,7 @@ class Component extends DCLogic {
       scenStyle: 'position: absolute; left: calc(50% + ' + (open ? listW / 2 : 0) + 'px); bottom: 20px; z-index: 6; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: #2b3348; box-shadow: 0 6px 20px rgba(13,22,46,.25); color: #ffffff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; cursor: pointer; white-space: nowrap',
       pinLayerStyle: 'position: absolute; left: ' + dx + 'px; top: 0; width: 100%; height: 100%; pointer-events: none; isolation: isolate; z-index: 1',
       shiftStyle: 'position: absolute; left: ' + dx + 'px; top: 0; width: 100%; height: 100%; pointer-events: none',
-      scenLabel: { prod: 'как на проде', v1: 'вариант 1', v2: 'вариант 2', v3: 'вариант 3' }[mode],
+      scenLabel: { prod: 'как на проде', v1: 'вариант 1', v2: 'вариант 1', v3: 'вариант 2' }[mode],
     };
   }
 }
