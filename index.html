@@ -407,11 +407,20 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <button type="button" aria-label="Закрыть" onClick="{{ closeMf }}" style="position: absolute; top: 12px; right: 12px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #7683a0; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button>
 <div style="flex: none; padding: 28px 32px 20px; border-bottom: 1px solid #d0d8e9">
 <div style="font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.5px">{{ mfTitle }}</div>
+<sc-if value="{{ mfSum }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px"><span style="font-weight: 700; letter-spacing: -0.2px">{{ mfSumTitle }}</span><button type="button" onClick="{{ resetAll }}" style="margin-right: 24px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">Сбросить всё</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; max-height: 76px; overflow-y: auto">
+<sc-for list="{{ mfChips }}" as="sc" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 6px 0 10px; box-sizing: border-box; border-radius: 4px; background: #e4f1ff; font-size: 14px; line-height: 20px; color: #0d162e; white-space: nowrap"><span style="color: #697797">{{ sc.group }}:</span>{{ sc.label }}<sc-if value="{{ sc.canDrop }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Убрать из поиска" onClick="{{ sc.drop }}" style="display: inline-flex; padding: 2px; border: 0; background: transparent; color: #005ede; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="flex: none"><path d="M10.9609 2.45703L7.41406 6.00293L10.9541 9.54297L9.54004 10.957L6 7.41699L2.46094 10.957L1.04688 9.54297L4.58594 6.00293L1.03906 2.45703L2.4541 1.04297L6 4.58887L9.54688 1.04297L10.9609 2.45703Z"></path></svg></button></sc-if></span></sc-for>
+</div>
+<sc-if value="{{ mfHasRules }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; margin-top: 12px"><sc-for list="{{ mfRules }}" as="ru" hint-placeholder-count="2"><div class="cm-tipb" data-tip="{{ ru.tip }}" style="display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 18px; color: #697797"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="#7683a0" style="flex: none; margin-top: 1px"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16Zm1-9v5H7V7h2Zm0-3v2H7V4h2Z"></path></svg><span>{{ ru.text }}</span></div></sc-for></div></sc-if>
+</div>
+</sc-if>
 </div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 24px">
 <sc-for list="{{ mfRows }}" as="r" hint-placeholder-count="6">
 <div style="flex: none; display: flex; align-items: flex-start; gap: 40px; min-height: 28px">
-<div style="flex: none; width: 140px; min-height: 36px; display: flex; align-items: center; justify-content: flex-end; text-align: right; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px">{{ r.label }}</div>
+<div style="flex: none; width: 140px; min-height: 36px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; text-align: right; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px">{{ r.label }}<sc-if value="{{ r.hasFrom }}" hint-placeholder-val="{{ false }}"><span style="margin-top: 2px; font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; color: #F5631A">{{ r.from }}</span></sc-if></div>
 <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <sc-for list="{{ r.ctls }}" as="c" hint-placeholder-count="2">
 <sc-if value="{{ c.isChips }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ c.chips }}" as="ch" hint-placeholder-count="3"><button type="button" class="cm-mchip" onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button></sc-for></sc-if>
@@ -423,11 +432,13 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <sc-if value="{{ c.isSel }}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex"><button type="button" onClick="{{ c.toggle }}" style="{{ c.box }}; font-family: inherit; background: #ffffff; text-align: left"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c.ph }}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#005ede" stroke-width="2" fill="none"/></svg></button><sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 5; top: 40px; left: 0; width: 300px; max-height: 416px; display: flex; flex-direction: column; box-sizing: border-box; border-radius: 8px; background: #ffffff; box-shadow: 0 0 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.16); overflow: hidden"><div style="flex: none; padding: 12px; border-bottom: 1px solid #e6e9f0"><label style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; box-sizing: border-box; border: 1px solid #d3d8e1; border-radius: 4px; color: #697797"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.14648 0.646484C3.55663 0.646484 0.646484 3.55663 0.646484 7.14648C0.646484 10.7363 3.55663 13.6465 7.14648 13.6465C8.58059 13.6465 9.90622 13.1821 10.9812 12.3954L13.9394 15.3536L15.3536 13.9394L12.3954 10.9812C13.1821 9.90622 13.6465 8.58059 13.6465 7.14648C13.6465 3.55663 10.7363 0.646484 7.14648 0.646484ZM2.64648 7.14648C2.64648 4.6612 4.6612 2.64648 7.14648 2.64648C9.63177 2.64648 11.6465 4.6612 11.6465 7.14648C11.6465 9.63177 9.63177 11.6465 7.14648 11.6465C4.6612 11.6465 2.64648 9.63177 2.64648 7.14648Z"></path></svg><input data-focus="ptq" placeholder="Поиск" value="{{ c.q }}" onInput="{{ c.setQ }}" style="flex: 1; min-width: 0; border: 0; outline: none; padding: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e"></label></div><div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 0 8px"><sc-for list="{{ c.rows }}" as="pr" hint-placeholder-count="6"><div style="{{ pr.row }}"><button type="button" role="checkbox" onClick="{{ pr.toggle }}" style="display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="{{ pr.box }}"></span></button><button type="button" onClick="{{ pr.exp }}" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; text-align: left; color: #0d162e; cursor: pointer">{{ pr.label }}<sc-if value="{{ pr.chev }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; transform: rotate({{ pr.rot }})"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#005ede" stroke-width="2" fill="none"/></svg></span></sc-if></button></div></sc-for><sc-if value="{{ c.noRows }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 12px; font-size: 14px; line-height: 20px; color: #697797">Ничего не нашлось</div></sc-if></div></div></sc-if></span></sc-if>
 <sc-if value="{{ c.isAmen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><div style="{{ c.amenGrid }}"><sc-for list="{{ c.amen }}" as="a" hint-placeholder-count="6"><button type="button" role="checkbox" onClick="{{ a.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #0d162e; text-align: left; cursor: pointer"><span style="{{ a.box }}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ a.label }}</span></button></sc-for></div><button type="button" onClick="{{ c.amToggle }}" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #005ede; cursor: pointer">{{ c.amLink }}<span style="display: inline-flex; {{ c.amChev }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M4 6l4 4 4-4" stroke="#005ede" stroke-width="2" fill="none"/></svg></span></button></div></sc-if>
 </sc-for>
+<sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}"><div style="flex-basis: 100%; font-size: 13px; line-height: 18px; color: #697797">{{ r.note }}</div></sc-if>
 </div>
 </div>
 </sc-for>
 </div>
 <div style="flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 20px 32px 32px; border-top: 1px solid #d0d8e9">
+<sc-if value="{{ mfSum }}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; color: #697797">{{ mfBreak }}</div></sc-if>
 <button type="button" onClick="{{ resetMf }}" style="height: 36px; padding: 8px 14px; border: 0; border-radius: 8px; background: #e6f0ff; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #005ede; cursor: pointer">Сбросить</button>
 <button type="button" class="cm-primary" onClick="{{ closeMf }}" style="height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: #006cfd; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; color: #ffffff; cursor: pointer">{{ mfShow }}</button>
 </div>
@@ -686,7 +697,7 @@ class Component extends DCLogic {
     // Эффективный уровень: «подходит» только без нарушенных требований; «можно переделать» только если площадь, этаж и вход в порядке
     const badOf = (k, core) => { const f = fact(k); const cs = core ? [areaChip(f), floorChip(f), req('street', f), req('sep', f)] : [areaChip(f), floorChip(f), condChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'warn' || c[0] === 'no').length; };
     // Подтверждённые требования: «не указано» не считается совпадением
-    const okShare = k => { const f = fact(k), cs = [areaChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'ok').length / cs.length; };
+    const okShare = k => { const f = fact(k), cs = [areaChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'unk').length <= 2 ? 1 : 0; };
     const condOk = k => condChip(fact(k))[0] === 'ok';
     const tierE = k => { let t = tag(k).tier; if (t === 1 && (badOf(k) || okShare(k) < 0.7 || !condOk(k))) t = 2; if (t === 2 && badOf(k, true)) t = 3; return t; };
     const active = isV2 ? B.need.filter(r => !reqOff.includes(r)) : B.need;
@@ -699,8 +710,9 @@ class Component extends DCLogic {
     };
     // Группа в объединённом варианте: 1 подходит, 2 почти, 3 не показываем
     const grp = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length + (floorChip(fact(k))[0] === 'warn' ? 1 : 0) + (condChip(fact(k))[0] !== 'ok' && condChip(fact(k))[0] !== 'unk' ? 1 : 0), no = m.parts.some(p => p[0] === 'no');
-      if (!bad && m.ok / m.total >= 0.7 && condOk(k)) return 1;
-      if (m.ok / m.total >= 0.7 && !m.parts.some(p => p[0] === 'warn' || p[0] === 'no')) return 2;
+      const unk = m.parts.filter(p => p[0] === 'unk').length, sure = unk <= 2 && m.ok >= 1;
+      if (!bad && sure && condOk(k)) return 1;
+      if (sure && !m.parts.some(p => p[0] === 'warn' || p[0] === 'no')) return 2;
       return (m.pct >= 50 || t.tier === 1) ? 2 : 3; };
     const rates = D.map((_, k) => fact(k).rate).filter(Boolean).sort((a, b) => a - b), median = rates[Math.floor(rates.length / 2)];
     const priOk = (p, f) => p === 'traffic' ? (f.firstline === 1 || f.windows === 1 || f.street === 1) : p === 'resid' ? f.resid === 1 : p === 'ready' ? (f.wet === 1 && (f.vent === 1 || (f.power || 0) >= 10)) : (f.rate || 1e12) <= median;
@@ -1163,9 +1175,43 @@ class Component extends DCLogic {
           amLink: amAll ? 'Свернуть' : 'Вся инфраструктура', amChev: amAll ? 'transform: rotate(180deg)' : '', amToggle: () => this.setState({ amAll: !amAll }) }; }
       return base;
     };
-    const mfRows = mfOpen ? MCFG[mfType].map(([label, specs]) => ({ label, ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) })) : [];
+    const isBizMode = isV2 || isV3;
+    const mfFrom = label => isV2 && ((label === 'Вход' && (active.includes('street') || active.includes('sep'))) || (label === 'Линия домов' && active.includes('firstline'))) ? 'требование ' + B.gen : '';
+    const mfNote = label => isBizMode && label === 'Состояние' ? 'Помещения с ремонтом не скрываем, но в «Подходит» их не будет' : '';
+    const mfRows = mfOpen ? MCFG[mfType].map(([label, specs]) => ({ label, from: mfFrom(label), hasFrom: !!mfFrom(label), note: mfNote(label), hasNote: !!mfNote(label), ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) })) : [];
     const mfCount = Object.keys(mf).filter(key => { const v = mf[key]; return !/\|txt$/.test(key) || /^Номер/.test(key) ? v && (typeof v !== 'object' || Object.values(v).some(Boolean)) && v !== 'Неважно' : false; }).length + (f1 ? 1 : 0);
+    // Сводка «Сейчас в поиске»: всё, что участвует в отборе, в одном месте (по образцу applied filters у Baymard, Авито, Airbnb)
+    const SUMC = [];
+    const sumAdd = (group, label, drop) => SUMC.push({ group, label, drop: drop || null, canDrop: !!drop });
+    if (isBizMode) {
+      if (isV2) sumAdd('Бизнес', B.name, () => this.setState({ mode: 'prod', selected: null, tys: [], af: '', at: '', reqOff: [], mfOpen: false }));
+      else sumAdd('Помощник', B.name + (bucket ? ', ' + B.buckets[bucket - 1][2] : ''));
+      if (TY.length) sumAdd('Тип', TY.map(t => t === PSN ? 'ПСН' : t).join(', '), () => this.setState({ tys: [], typ: '' }));
+      if (nAf != null || nAt != null) sumAdd('Площадь', (nAf != null ? 'от ' + nAf + ' ' : '') + (nAt != null ? 'до ' + nAt + ' ' : '') + 'м²', () => this.setState({ af: '', at: '' }));
+      if (nPf != null || nPt != null) sumAdd('Цена', (nPf != null ? 'от ' + fmt(nPf) + ' ' : '') + (nPt != null ? 'до ' + fmt(nPt) + ' ' : '') + '₽', () => this.setState({ pf: '', pt: '' }));
+      if (gR.length || gM.length || toN(gMin) != null) sumAdd('Где', [...gR.map(x => 'р-н ' + x), ...gM.map(m => 'м. ' + m), ...(toN(gMin) != null ? ['до метро ' + toN(gMin) + ' мин'] : [])].join(', '), () => this.setState({ gR: [], gM: [], gMin: '' }));
+      if (isV2) active.forEach(r => sumAdd('Требование', REQ[r], () => this.setState({ reqOff: [...reqOff, r] })));
+      if (isV3 && pri.length) sumAdd('Важно', PRI.filter(p => pri.includes(p[0])).map(p => lc(p[1])).join(', '));
+      if (f1) sumAdd('Этаж', 'только первый', () => this.setState({ f1: false }));
+      Object.keys(mf).forEach(key => { const v = mf[key], [lb, rest = ''] = key.split('|');
+        if (!v || v === 'Неважно' || /\|txt$/.test(key) && !/^Номер/.test(key)) return;
+        if (rest === 'sel') { if (Array.isArray(v)) v.forEach(x => sumAdd(lb, x, () => mset(key, v.filter(y => y !== x)))); else sumAdd(lb, v, () => mset(key, '')); return; }
+        if (rest === 'tags') { v.forEach(x => sumAdd(lb, x, () => mset(key, v.filter(y => y !== x)))); return; }
+        if (rest === 'от' || rest === 'до') { sumAdd(lb, rest + ' ' + v, () => mset(key, '')); return; }
+        if (typeof v === 'object') { Object.keys(v).filter(o => v[o]).forEach(o => sumAdd(lb, o, () => mset(key, { ...v, [o]: false }))); return; }
+        if (typeof v === 'string' && rest[0] === 'r') { sumAdd(lb, v, () => mset(key, '')); return; }
+        if (v === true) sumAdd(lb, rest, () => mset(key, false));
+      });
+    }
+    const fitTot = isBizMode ? allKs.filter(k => (isV2 ? grp(k) : tierE(k)) === 1).length : 0, almostTot = isBizMode ? allKs.filter(k => (isV2 ? grp(k) : tierE(k)) === 2).length : 0;
+    const mfRules = !isBizMode ? [] : [
+      { text: '«Подходит» — только без ремонта: отделку берём из объявления, а если её нет, смотрим фото', tip: 'Помещения, где нужен ремонт или отделку не понять, мы не прячем: они в группе «' + (isV2 ? 'Почти подходит' : 'Можно переделать') + '» с меткой, что именно не так.' },
+      { text: '«Не указано» не считаем совпадением: в «Подходит» не больше двух неизвестных требований', tip: 'Если продавец не написал про воду, вытяжку или вход, помещение может подойти, но мы не обещаем этого: оно будет в «' + (isV2 ? 'Почти подходит' : 'Можно переделать') + '», а в карточке видно, что уточнить.' },
+      ...(isV3 ? [{ text: 'Ответы помощника меняют порядок выдачи: сначала то, что совпадает с важным для вас', tip: 'Поменять ответы можно кнопкой «Изменить ответы» над списком.' }] : []) ];
     const allVals = {
+      mfSum: isBizMode, mfChips: SUMC, mfSumTitle: 'Сейчас в поиске', mfRules, mfHasRules: mfRules.length > 0,
+      mfBreak: isBizMode ? 'Подходит под ' + B.acc + ': ' + fitTot + ' · ' + (isV2 ? 'почти' : 'можно переделать') + ': ' + almostTot : '',
+      resetAll: () => this.setState(Object.assign({ mf: {}, f1: false, ptOpen: false, dtOpen: false, pf: '', pt: '', gR: [], gM: [], gMin: '' }, isV2 ? preset(biz) : {}, { mfOpen: true })),
       mfOpen, mfRows, mfTitle: 'Ещё фильтры', mfSub: mfType,
       openMf: () => this.setState({ mfOpen: true, dd: null, sFocus: false }), closeMf: () => this.setState({ mfOpen: false, ptOpen: false, dtOpen: false }),
       resetMf: () => this.setState({ mf: {}, f1: false, ptOpen: false, dtOpen: false }),
