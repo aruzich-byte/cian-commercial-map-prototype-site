@@ -690,7 +690,7 @@ class Component extends DCLogic {
     };
     // Группа в объединённом варианте: 1 подходит, 2 почти, 3 не показываем
     const grp = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length, no = m.parts.some(p => p[0] === 'no');
-      if ((t.tier === 1 && !no) || (m.pct >= 75 && !bad)) return 1;
+      if (!bad && (t.tier === 1 || m.pct >= 75)) return 1;
       return (m.pct >= 50 || t.tier === 1) ? 2 : 3; };
     const rates = D.map((_, k) => fact(k).rate).filter(Boolean).sort((a, b) => a - b), median = rates[Math.floor(rates.length / 2)];
     const priOk = (p, f) => p === 'traffic' ? (f.firstline === 1 || f.windows === 1 || f.street === 1) : p === 'resid' ? f.resid === 1 : p === 'ready' ? (f.wet === 1 && (f.vent === 1 || (f.power || 0) >= 10)) : (f.rate || 1e12) <= median;
