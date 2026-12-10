@@ -258,9 +258,9 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="color: #0d162e">{{ hintText }}</div>
 <sc-if value="{{ hasLegend }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797">
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #2d960c"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ legend1 }}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #3686ff; background: #ffffff"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="#3686ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ legend2 }}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1px solid #d9e8ff; background: #ffffff"></span>{{ legend3 }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1.5 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.4l0.6 0.6 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ legend1 }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ legend2 }}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #97a0b8"></span></span>{{ legend3 }}</span>
 </div>
 </sc-if>
 </div>
@@ -443,8 +443,8 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 </div></template><template data-dc="MapPin"><button type="button" class="mp-b" aria-label="{{ aria }}" aria-expanded="{{ active }}" onClick="{{ pick }}" style="{{ rootStyle }}">
 <span class="mp-bl" style="{{ balloonStyle }}">
 <sc-if value="{{ showChip }}" hint-placeholder-val="{{ false }}"><span class="mp-c" style="{{ countStyle }}">{{ countText }}</span></sc-if>
-<sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{ iconStyle }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="{{ iconStroke }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if>
 <span class="mp-p" style="{{ priceStyle }}">{{ priceText }}</span>
+<sc-if value="{{ two }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-flex; flex: none"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1.5 7.5l3.5 3.5 7-8" stroke="{{ iconStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.4l0.6 0.6 7-8" stroke="{{ iconStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if><sc-if value="{{ one }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-flex; flex: none"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5l3.5 3.5 7-8" stroke="{{ iconStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if>
 </span>
 <sc-if value="{{ showDot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="{{ dotStyle }}"></span></sc-if>
 </button></template><template data-dc="RichCard"><article style="position: relative; cursor: pointer; width: 381px; font-family: Lato, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0d162e">
@@ -470,13 +470,13 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="margin: -12px 0 12px">
 <sc-if value="{{ item.fit }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
-<span style="{{ fitIcon }}">{{ fitGlyph }}</span>
+<span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; width: 20px; height: 20px"><sc-if value="{{ fitTwo }}" hint-placeholder-val="{{ true }}"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1.5 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.4l0.6 0.6 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ fitOne }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ fitLow }}" hint-placeholder-val="{{ false }}"><span style="width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: #97a0b8"></span></sc-if></span>
 <div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
 </div>
 </sc-if>
-<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; padding-left: 22px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
+<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; padding-left: 26px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; padding-left: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; padding-left: 26px">
 <sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
 </div>
 </sc-if>
@@ -510,13 +510,13 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 </div>
 <sc-if value="{{ item.fit }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
-<span style="{{ fitIcon }}">{{ fitGlyph }}</span>
+<span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; width: 20px; height: 20px"><sc-if value="{{ fitTwo }}" hint-placeholder-val="{{ true }}"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1.5 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.4l0.6 0.6 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ fitOne }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{ fitLow }}" hint-placeholder-val="{{ false }}"><span style="width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: #97a0b8"></span></sc-if></span>
 <div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
 </div>
 </sc-if>
-<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; padding-left: 22px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
+<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; padding-left: 26px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; padding-left: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; padding-left: 26px">
 <sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
 </div>
 </sc-if>
@@ -1217,13 +1217,13 @@ class Component extends DCLogic {
     const showIcon = tone === 'works' || tone === 'fit';
     const iconStyle = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; ' + (tone === 'works' ? 'background: #2d960c; border: 0' : 'background: #ffffff; border: 1.5px solid #3686ff');
     return {
-      multi, active, showChip: chip, showIcon, iconStyle, iconStroke: tone === 'works' ? '#ffffff' : '#3686ff', showDot: this.props.showDot ?? true,
+      multi, active, showChip: chip, showIcon, two: tone === 'works', one: tone === 'fit', iconStroke: active ? '#ffffff' : viewed ? '#697797' : '#2d960c', showDot: this.props.showDot ?? true,
       countText: n > 9 ? '9+' : String(n),
       priceText: (multi ? 'от ' : '') + price,
       aria: (multi ? n + ' объявл., от ' : '') + price + ' в месяц',
       pick: () => this.props.onPick && this.props.onPick(),
       rootStyle: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; z-index: ' + (active ? 5 : 1) + '; transform: translate(-50%, -36px);' + ' display: inline-flex; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; font-family: Lato, Arial, sans-serif',
-      balloonStyle: 'position: relative; display: inline-flex; align-items: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 ' + (9 - bw) + 'px 0 ' + (chip || showIcon ? 4 - bw : 8 - bw) + 'px; border: ' + bw + 'px solid ' + border + '; border-radius: 16px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.08); background: ' + bg,
+      balloonStyle: 'position: relative; display: inline-flex; align-items: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 ' + (showIcon ? 6 - bw : 9 - bw) + 'px 0 ' + (chip ? 4 - bw : 8 - bw) + 'px; border: ' + bw + 'px solid ' + border + '; border-radius: 16px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.08); background: ' + bg,
       countStyle: 'display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 4px; border-radius: 12px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; background: ' + cBg + '; color: ' + cFg,
       dotStyle: 'position: absolute; top: 30px; left: 50%; width: 12px; height: 12px; margin-left: -6px; box-sizing: border-box; border-radius: 50%; background: ' + (viewed ? '#cde1ff' : '#005ede') + '; border: ' + (active ? '0' : '1px solid #ffffff') + '; pointer-events: none',
       priceStyle: 'font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -0.2px; color: ' + text,
@@ -1247,7 +1247,7 @@ class Component extends DCLogic {
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
-    return { item, photoStyle, gaps, hasGaps: gaps.length > 0, fitIcon, fitGlyph: TONE[0], 
+    return { item, photoStyle, gaps, hasGaps: gaps.length > 0, fitTwo: item.fitTone === 'ok', fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
       photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
   }
 }
@@ -1270,7 +1270,7 @@ class Component extends DCLogic {
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
-    return { item, photoStyle, frameStyle, gaps, hasGaps: gaps.length > 0, fitIcon, fitGlyph: TONE[0], 
+    return { item, photoStyle, frameStyle, gaps, hasGaps: gaps.length > 0, fitTwo: item.fitTone === 'ok', fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
       photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
   }
 }
