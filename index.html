@@ -260,7 +260,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797">
 <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M1.5 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.4l0.6 0.6 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ legend1 }}</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7.5l3.5 3.5 7-8" stroke="#2d960c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ legend2 }}</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #97a0b8"></span></span>{{ legend3 }}</span>
+
 </div>
 </sc-if>
 </div>
@@ -767,9 +767,10 @@ class Component extends DCLogic {
       if (gM.length || lim != null) { const ok = G[k][1].some(([m, w]) => (!gM.length || gM.includes(m)) && (lim == null || (w != null && w <= lim))); if (!ok) return false; }
       if (nPf != null || nPt != null) { const v = f.rate == null ? null : pu === 'all' ? (f.area == null ? null : f.rate * f.area / 12) : f.rate;
         if (v == null || (nPf != null && v < nPf) || (nPt != null && v > nPt)) return false; }
-      return mfPass(k);
+      return mfPass(k) && bizOk(k);
     };
-    const fActive = mfAny || nPf != null || nPt != null || nAf != null || nAt != null || TY.length > 0 || f1 || gR.length > 0 || gM.length > 0 || toN(gMin) != null;
+    const bizOk = k => isProd ? true : isV2 ? match(k).pct >= 50 : tag(k).tier <= 2;
+    const fActive = !isProd || mfAny || nPf != null || nPt != null || nAf != null || nAt != null || TY.length > 0 || f1 || gR.length > 0 || gM.length > 0 || toN(gMin) != null;
     const short = v => v >= 1e6 ? (Math.round(v / 1e5) / 10).toString().replace('.', ',') + ' млн' : v >= 1e3 ? Math.round(v / 1e3) + ' тыс' : String(Math.round(v));
     const PP = P.map(([n, price, x, y, ks]) => { if (!fActive) return [n, price, x, y, ks];
       const f = ks.filter(passF), m = f.map(k => { const q = fact(k); return q.rate && q.area ? q.rate * q.area / 12 : null; }).filter(Boolean);
@@ -832,7 +833,7 @@ class Component extends DCLogic {
       const act = i === selected, vw = viewed.includes(i) && !act, tn = tone(ks);
       const badge = '', hv = i === hov && !act;
       return { x: MXF(x), y: MYF(y), count: n, price, active: act || hv, viewed: viewed.includes(i), tone: tn, badge,
-        dotStyle: 'position: absolute; left: ' + (MXF(x) - 6) + 'px; top: ' + (MYF(y) - 6) + 'px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: ' + (vw ? '#cde1ff' : tn === 'works' ? '#2d960c' : tn === 'other' ? '#97a0b8' : '#005ede') + '; border: ' + (act ? '0' : '1px solid #ffffff'),
+        dotStyle: 'position: absolute; left: ' + (MXF(x) - 6) + 'px; top: ' + (MYF(y) - 6) + 'px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: ' + (vw ? '#cde1ff' : tn === 'other' ? '#97a0b8' : '#005ede') + '; border: ' + (act ? '0' : '1px solid #ffffff'),
         pick: () => this.setState({ selected: i, viewed: viewed.includes(i) ? viewed : [...viewed, i] }) };
     }).filter(Boolean);
     const halos = [];
@@ -900,9 +901,9 @@ class Component extends DCLogic {
     const left = open ? listW + 16 : (isV3 && step < 4 && selected == null) ? 430 : 16;
     let hasHint = false, hintTitle = '', hintText = '', hasLegend = false;
     if (isV1) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
-    if (isV2) { hasHint = true; hintTitle = 'Процент на пине = совпадение с требованиями ' + B.gen; hintText = 'Учитываем площадь и отмеченные требования. Если продавец не указал параметр, считаем его наполовину неизвестным.'; hasLegend = true; }
+    if (isV2) { hasHint = true; hintTitle = 'Показываем помещения, где совпадает хотя бы половина требований ' + B.gen; hintText = 'Учитываем площадь и отмеченные требования. Снимите лишние, чтобы увидеть больше.'; hasLegend = true; }
     const hintStyle = 'position: absolute; bottom: 84px; left: ' + left + 'px; z-index: 4; width: 340px; box-sizing: border-box; padding: 12px 16px; border-radius: 8px; background: rgba(255,255,255,.96); box-shadow: 0 5px 10px rgba(0,0,0,.1); font-size: 14px; line-height: 20px; color: #0d162e';
-    const legend = isV2 ? ['от 75%', '50–74%', 'меньше 50%'] : ['Подходит', 'Можно переделать', 'Остальные'];
+    const legend = isV2 ? ['Совпадает почти всё', 'Совпадает больше половины', ''] : ['Подходит', 'Можно переделать', 'Остальные'];
 
     // Слои (вариант 3)
     const showLayers = isV3 && step >= 2;
@@ -944,7 +945,7 @@ class Component extends DCLogic {
     // Настройки
     const SC = [['prod', 'Как сейчас на проде', 'Поиск по типу помещения и обычные сниппеты'],
       ['v1', 'Вариант 1. «Что открываете?»', 'Поиск по типу бизнеса. Выдача делится на «подходит», «можно переделать» и «остальные», сниппеты объясняют почему'],
-      ['v2', 'Вариант 2. Требования бизнеса', 'Бизнес раскрывается в требования: вода, вытяжка, кВт, вход. Их можно снять. На пинах процент совпадения, в сниппете что уточнить'],
+      ['v2', 'Вариант 2. Требования бизнеса', 'Бизнес раскрывается в требования: вода, вытяжка, кВт, вход. Их можно снять. В выдаче только то, где совпадает больше половины требований, в сниппете что уточнить'],
       ['v3', 'Вариант 3. Помощник подбора', 'Три шага с подсказками. Карта сужается по ходу ответов, слои показывают, где такой бизнес уже был и где рядом жильё']];
     const scenOpts = SC.map(([k, label, sub]) => { const on = mode === k; return { label, sub, style: optStyle(on), radio: radio(on),
       dot: 'display: none',
