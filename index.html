@@ -273,10 +273,10 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <sc-if value="{{ canClose }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Закрыть" onClick="{{ close }}" style="position: absolute; top: 14px; right: 18px; z-index: 1; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; color: #7683a0; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex: none"><path d="M14.207 3.20703L9.41406 8L14.207 12.793L12.793 14.207L8 9.41406L3.20703 14.207L1.79297 12.793L6.58594 8L1.79297 3.20703L3.20703 1.79297L8 6.58594L12.793 1.79297L14.207 3.20703Z"></path></svg></button></sc-if>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 80px">
 <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="display: block; margin-bottom: 12px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; color: #005ede; cursor: pointer">{{ backLabel }}</button></sc-if>
-<div style="margin-bottom: 24px; padding-right: 28px">
+<sc-if value="{{ showCounter }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom: 24px; padding-right: 28px">
 <div style="font-size: 14px; line-height: 20px; color: #0d162e">{{ counter }}</div>
 <sc-if value="{{ listNote }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 4px; font-size: 13px; line-height: 18px; color: #697797">{{ listNote }}</div></sc-if>
-</div>
+</div></sc-if>
 <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div aria-label="Загрузка" style="display: flex; flex-direction: column; row-gap: 32px"><sc-for list="{{ skel }}" as="k" hint-placeholder-count="3"><div style="{{ k.wrap }}"><span style="{{ k.photo }}"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span class="cm-sk" style="height: 24px; width: 70%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 28px; width: 45%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 16px; width: 60%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 16px; width: 80%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 56px; width: 100%; border-radius: 8px; background: #eef1f7"></span></span></div></sc-for></div></sc-if>
 <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; row-gap: 12px">
 <sc-for list="{{ entries }}" as="e" hint-placeholder-count="2">
@@ -900,7 +900,7 @@ class Component extends DCLogic {
     const left = open ? listW + 16 : (isV3 && step < 4 && selected == null) ? 430 : 16;
     let hasHint = false, hintTitle = '', hintText = '', hasLegend = false;
     if (isV1) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
-    if (isV2) { hasHint = true; hintTitle = 'Ищем под ' + B.acc; hintText = B.hint; hasLegend = true; }
+    // Вариант 1: без подсказки и легенды на карте (решение Кати 10.12)
     const hintStyle = 'position: absolute; bottom: 84px; left: ' + left + 'px; z-index: 4; width: 340px; box-sizing: border-box; padding: 12px 16px; border-radius: 8px; background: rgba(255,255,255,.96); box-shadow: 0 5px 10px rgba(0,0,0,.1); font-size: 14px; line-height: 20px; color: #0d162e';
     const legend = isV2 ? ['Подходит', 'Без значка: почти подходит', ''] : ['Подходит', 'Без значка: можно переделать', ''];
 
@@ -1170,7 +1170,7 @@ class Component extends DCLogic {
     };
     return {
       ...filterVals, ...searchVals, ...geoVals, ...allVals,
-      isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
+      showCounter: !(isV2 && selected == null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
       total: (listN ?? total) + ' ' + plural(listN ?? total, ['объект', 'объекта', 'объектов']) + ' списком',
       hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4, tys: [], af: '', at: '', reqOff: [] }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
       bizChips, bizSeg, reqChips, reqTitle: 'Требования ' + B.gen + ':',
