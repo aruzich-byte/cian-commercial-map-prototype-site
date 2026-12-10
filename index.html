@@ -473,7 +473,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
 </div>
 </sc-if>
-<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
+<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: {{ haveTop }}; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
 <sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
@@ -512,7 +512,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
 </div>
 </sc-if>
-<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
+<sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: {{ haveTop }}; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
 <sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
@@ -801,12 +801,13 @@ class Component extends DCLogic {
       it.tier = t.tier;
       it.fitTone = t.tier === 1 ? 'ok' : t.tier === 2 ? 're' : 'low';
       it.good = t.tier === 1;
-      it.fit = t.past ? 'Здесь уже работал похожий бизнес' : t.spec ? 'Продавец сдаёт под ' + B.acc : t.tier === 1 ? 'Подходит под ' + B.acc : t.tier === 2 ? 'Можно переделать под ' + B.acc : gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : 'Мало данных о помещении';
+      // Вердикт уже в заголовке группы: в сниппете только причина, если она что-то добавляет
+      it.fit = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Подходящее назначение указано в объявлении' : t.tier === 3 && gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : '';
       it.desc = it.quote ? '' : it.desc;
       if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
       if (isV3) {
         const got = PRI.filter(p => pri.includes(p[0]) && priOk(p[0], f)).map(p => lc(p[1]));
-        if (got.length) it.matchText = 'ваше: ' + got.join(', ');
+        if (got.length) { if (it.fit) it.matchText = 'ваше: ' + got.join(', '); else it.fit = 'Ваше: ' + got.join(', '); }
         it.desc = '';
       }
       return it;
@@ -1249,7 +1250,7 @@ class Component extends DCLogic {
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
-    return { item, photoStyle, gaps, hasGaps: gaps.length > 0, fitTwo: !!item.good, fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
+    return { item, haveTop: item.fit ? '2px' : '12px', photoStyle, gaps, hasGaps: gaps.length > 0, fitTwo: !!item.good, fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
       photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
   }
 }
@@ -1272,7 +1273,7 @@ class Component extends DCLogic {
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
-    return { item, photoStyle, frameStyle, gaps, hasGaps: gaps.length > 0, fitTwo: !!item.good, fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
+    return { item, haveTop: item.fit ? '2px' : '12px', photoStyle, frameStyle, gaps, hasGaps: gaps.length > 0, fitTwo: !!item.good, fitOne: item.fitTone === 're', fitLow: !item.fitTone || item.fitTone === 'low', 
       photos: '1/' + (item.photoCount || 12), metroStyle: 'flex: none; margin-right: 6px; color: ' + (item.metroColor || '#697797') };
   }
 }
