@@ -1062,7 +1062,7 @@ class Component extends DCLogic {
         ['Линия домов', ['m:Первая|Вторая']], ['Тип здания', ['m:Многофункциональный комплекс|Площадь в торговом центре|Помещение свободного назначения|Жилое здание']], MYR, MAM, ...MT1, ...MT2],
       'Склад': [MMET, MFL, MPK, ['Состояние', ['m:Типовой ремонт|' + MREP]], MHEAT, ['Класс', ['m:А|B|C|D']],
         ['Тип здания', ['m:Административное здание|Многофункциональный комплекс|Склад и логистический центр|Помещение свободного назначения|Жилое здание|Прочее']], MYR, MAM, ...MT1, ...MT2],
-      'ПСН': [MMET, MPUR, MFL, MIN, MPK, ['Состояние', ['m:Типовой ремонт|Под чистовую отделку|' + MREP]],
+      'ПСН': [MMET, MPUR, MFL, MIN, ['Линия домов', ['m:Первая|Вторая']], MPK, ['Состояние', ['m:Типовой ремонт|Под чистовую отделку|' + MREP]],
         ['Тип здания', ['m:Площадь в торговом центре|Помещение свободного назначения|Жилое здание|Особняк|Прочее']], MYR, MFS, MAM, ...MT1, ...MT2],
       'Производство': [MPUR, MFL, MPK, ['Состояние', ['m:Типовой ремонт|' + MREP]], ['Кран', ['m:Кран-балка|Козловой кран|Мостовой кран|Ж/д кран']], ['Ворота', ['m:Докового типа|На нулевой отметке|На пандусе']], MHEAT, ['Лифт', ['m:Пассажирский|Грузовой|Тельфер']],
         ['Тип здания', ['m:Административное здание|Многофункциональный комплекс|Помещение свободного назначения|Жилое здание|Прочее']], MYR, MAM, ...MT1, ...MT2],
@@ -1079,14 +1079,21 @@ class Component extends DCLogic {
     const ptRow = (lvl, hl) => 'display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px 6px ' + (12 + lvl * 24) + 'px; box-sizing: border-box; background: ' + (hl ? '#f3f6ff' : 'transparent');
     const boxMix = 'flex: none; display: inline-flex; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: 0; background: #0054fd linear-gradient(#ffffff, #ffffff) center / 10px 2px no-repeat; font-size: 0';
     let mfi = 0;
+    // Требования бизнеса отмечены в имеющихся полях модалки и связаны с рядом требований (без жёсткого отсева)
+    const RQM = { 'Вход/С улицы': 'street', 'Вход/Отдельный вход': 'sep', 'Линия домов/Первая': 'firstline' };
+    const rqOf = (label, o) => { const r = RQM[label + '/' + o]; return isV2 && r && B.need.includes(r) ? r : null; };
+    const rqToggle = r => () => this.setState({ reqOff: reqOff.includes(r) ? reqOff.filter(x => x !== r) : [...reqOff, r] });
     const mkCtl = (label, spec, first) => {
       const [kind, rest = ''] = spec.split(/:(.*)/s);
       const base = { isChips: false, isCb: false, isRange: false, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: first ? '' : 'margin-left: 8px' };
       if (kind === 'r' || kind === 'm') {
         const opts = rest.split('|'), key = label + '|' + kind + opts[0], cur = mf[key];
-        return { ...base, isChips: true, chips: opts.map((o, i) => { const on = kind === 'r' ? (cur ? cur === o : i === 0) : !!(cur && cur[o]);
+        return { ...base, isChips: true, chips: opts.map((o, i) => { const rq = kind === 'm' ? rqOf(label, o) : null;
+          if (rq) { const on = !reqOff.includes(rq); return { label: o, style: mChip(on), pick: rqToggle(rq) }; }
+          const on = kind === 'r' ? (cur ? cur === o : i === 0) : !!(cur && cur[o]);
           return { label: o, style: mChip(on), pick: () => mset(key, kind === 'r' ? o : { ...(cur || {}), [o]: !(cur && cur[o]) }) }; }) };
       }
+      if (kind === 'c' && rqOf(label, rest)) { const rq = rqOf(label, rest); return { ...base, isCb: true, label: rest, box: boxStyle(!reqOff.includes(rq)), toggle: rqToggle(rq) }; }
       if (kind === 'c') { const key = label + '|' + rest, on = rest === 'Только первый' ? f1 : !!mf[key];
         return { ...base, isCb: true, label: rest, box: boxStyle(on), toggle: () => rest === 'Только первый' ? this.setState({ f1: !f1 }) : mset(key, !on) }; }
       if (kind === 'n') { const kf = label + '|от', kt = label + '|до', a = 'mf' + (mfi++), b = 'mf' + (mfi++);
@@ -1126,17 +1133,7 @@ class Component extends DCLogic {
           amLink: amAll ? 'Свернуть' : 'Вся инфраструктура', amChev: amAll ? 'transform: rotate(180deg)' : '', amToggle: () => this.setState({ amAll: !amAll }) }; }
       return base;
     };
-    // Пресет бизнеса виден и в модалке: тип, площадь и требования связаны с теми же фильтрами, что в строке
-    const presetRows = !mfOpen ? [] : [
-      { label: 'Тип помещения', ctls: [{ isChips: true, isCb: false, isRange: false, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: '',
-        chips: ['Офис', 'Торговая площадь', 'Склад', PSN, 'Общепит', 'Бытовые услуги', 'Производство', 'Автосервис'].map(n => { const on = TY.includes(n);
-          return { label: n === PSN ? 'ПСН' : n, style: mChip(on), pick: () => this.setState({ tys: on ? TY.filter(x => x !== n) : [...TY, n], typ: '', selected: null }) }; }) }] },
-      { label: 'Площадь, м²', ctls: [{ isChips: false, isCb: false, isRange: true, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: '',
-        box: mBox + '; width: 80px', input: mInput, fa: 'mfaf', fb: 'mfat', vf: af || '', vt: at || '', setF: setNum('af'), setT: setNum('at') }] },
-      ...(isV2 ? [{ label: 'Требования ' + B.gen, ctls: B.need.map((r, i) => { const on = !reqOff.includes(r);
-        return { isChips: false, isCb: true, isRange: false, isText: false, isPlain: false, isDate: false, isSel: false, isAmen: false, gap: 'margin-right: 8px',
-          label: REQ[r], box: boxStyle(on), toggle: () => this.setState({ reqOff: on ? [...reqOff, r] : reqOff.filter(x => x !== r) }) }; }) }] : [])];
-    const mfRows = mfOpen ? presetRows.concat(MCFG[mfType].map(([label, specs]) => ({ label, ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) }))) : [];
+    const mfRows = mfOpen ? MCFG[mfType].map(([label, specs]) => ({ label, ctls: specs.map((sp, i) => mkCtl(label, sp, i === 0)) })) : [];
     const mfCount = Object.keys(mf).filter(key => { const v = mf[key]; return !/\|txt$/.test(key) || /^Номер/.test(key) ? v && (typeof v !== 'object' || Object.values(v).some(Boolean)) && v !== 'Неважно' : false; }).length + (f1 ? 1 : 0);
     const allVals = {
       mfOpen, mfRows, mfTitle: 'Ещё фильтры', mfSub: mfType,
