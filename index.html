@@ -877,7 +877,7 @@ class Component extends DCLogic {
     // Список
     const allKs = PP.flatMap(p => p[4]);
     const scope = selected != null ? PP[selected][4] : allKs;
-    let entries = [], counter = '', listNote = '', open = false, canClose = true, hasBack = false, backLabel = '', back = () => {};
+    let grouped = false, entries = [], counter = '', listNote = '', open = false, canClose = true, hasBack = false, backLabel = '', back = () => {};
     const wide = !isProd && snip === 'h';
     const listW = wide ? 790 : 430, dx = wide ? 360 : 0;
     const plate = k => ({ plate: (wide ? '' : 'margin: 0 -8px; ') + 'padding: 16px; border-radius: 16px; background: #ffffff', enter: () => { if (this.state.hov !== pinOf[k]) this.setState({ hov: pinOf[k] }); }, leave: () => { if (this.state.hov != null) this.setState({ hov: null }); } });
@@ -897,10 +897,11 @@ class Component extends DCLogic {
         [2, 'Можно переделать', 'Площадь, этаж и вход подходят, остальное можно доделать или уточнить', '#f2f7ff'],
         [3, 'Остальные помещения', 'Не хватает важных параметров или мало данных', '#f6f7fa']];
       const tierOf = k => isV2 ? grp(k) : tierE(k), rankOf = k => isV2 ? match(k).pct * 10 + tag(k).score / 10 : tag(k).score;
+      grouped = true; let firstHead = true;
       T.forEach(([tier, title, sub, bg]) => {
         const g = ks.filter(k => tierOf(k) === tier).sort((a, b) => rankOf(b) - rankOf(a));
         if (!g.length) return;
-        entries.push({ head: true, like: tier === 1, title: title + ' · ' + g.length, sub, headStyle: 'margin-top: 12px; padding: 0 4px' });
+        entries.push({ head: true, like: tier === 1, title: title + ' · ' + g.length + (selected != null ? ' ' + plural(g.length, ['помещение', 'помещения', 'помещений']) + ' в этом здании' : ''), sub, headStyle: 'margin-top: ' + (firstHead && selected != null ? '0' : '12px') + '; padding: 0 4px' }); firstHead = false;
         const lim = tier === 3 && selected == null ? 4 : 40;
         g.slice(0, lim).forEach(k => entries.push(card(k)));
         if (g.length > lim) entries.push({ more: 'И ещё ' + (g.length - lim) + ' ' + plural(g.length - lim, ['помещение', 'помещения', 'помещений']) + ' ниже по выдаче' });
@@ -1206,7 +1207,7 @@ class Component extends DCLogic {
     };
     return {
       ...filterVals, ...searchVals, ...geoVals, ...allVals,
-      likeTip: 'Таким значком мы отмечаем помещения, где совпадают все отмеченные требования или уже работал такой же бизнес. Он же стоит на пинах карты.', showCounter: !(isV2 && selected == null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
+      likeTip: 'Таким значком мы отмечаем помещения, где совпадают все отмеченные требования или уже работал такой же бизнес. Он же стоит на пинах карты.', showCounter: !(isV2 && selected == null) && !(grouped && selected != null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
       total: (listN ?? total) + ' ' + plural(listN ?? total, ['объект', 'объекта', 'объектов']) + ' списком',
       hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4, tys: [], af: '', at: '', reqOff: [] }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
       bizChips, bizSeg, reqChips, reqTitle: 'Требования ' + B.gen + ':',
