@@ -685,7 +685,9 @@ class Component extends DCLogic {
     const floorChip = f => f.floor == null ? ['unk', 'Этаж не указан'] : f.floor === 1 ? ['ok', '1 этаж'] : ['warn', f.floor + ' этаж'];
     // Эффективный уровень: «подходит» только без нарушенных требований; «можно переделать» только если площадь, этаж и вход в порядке
     const badOf = (k, core) => { const f = fact(k); const cs = core ? [areaChip(f), floorChip(f), req('street', f), req('sep', f)] : [areaChip(f), floorChip(f), condChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'warn' || c[0] === 'no').length; };
-    const tierE = k => { let t = tag(k).tier; if (t === 1 && badOf(k)) t = 2; if (t === 2 && badOf(k, true)) t = 3; return t; };
+    // Подтверждённые требования: «не указано» не считается совпадением
+    const okShare = k => { const f = fact(k), cs = [areaChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'ok').length / cs.length; };
+    const tierE = k => { let t = tag(k).tier; if (t === 1 && (badOf(k) || okShare(k) < 0.7)) t = 2; if (t === 2 && badOf(k, true)) t = 3; return t; };
     const active = isV2 ? B.need.filter(r => !reqOff.includes(r)) : B.need;
     const match = k => {
       const f = fact(k), rs = active.map(r => req(r, f)), a = areaChip(f);
@@ -696,7 +698,7 @@ class Component extends DCLogic {
     };
     // Группа в объединённом варианте: 1 подходит, 2 почти, 3 не показываем
     const grp = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length + (floorChip(fact(k))[0] === 'warn' ? 1 : 0) + (condChip(fact(k))[0] !== 'ok' && condChip(fact(k))[0] !== 'unk' ? 1 : 0), no = m.parts.some(p => p[0] === 'no');
-      if (!bad && (t.tier === 1 || m.pct >= 75)) return 1;
+      if (!bad && m.ok / m.total >= 0.7) return 1;
       return (m.pct >= 50 || t.tier === 1) ? 2 : 3; };
     const rates = D.map((_, k) => fact(k).rate).filter(Boolean).sort((a, b) => a - b), median = rates[Math.floor(rates.length / 2)];
     const priOk = (p, f) => p === 'traffic' ? (f.firstline === 1 || f.windows === 1 || f.street === 1) : p === 'resid' ? f.resid === 1 : p === 'ready' ? (f.wet === 1 && (f.vent === 1 || (f.power || 0) >= 10)) : (f.rate || 1e12) <= median;
