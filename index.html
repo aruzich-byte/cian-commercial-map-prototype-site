@@ -18,12 +18,13 @@ a{color:#005ede}a:hover{color:#0d162e}
 .cm-geo:focus{border-color:#006cfd!important}
 .cm-nav:hover::after,.cm-nav.is-active::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(100% - 40px);background:#c0c9dd}
 .cm-nav.is-active::after{background:#005ede}
+.cm-tipb{position:relative;display:inline-flex;cursor:help}.cm-tipb:hover::after{content:attr(data-tip);position:absolute;left:-4px;top:calc(100% + 8px);width:max-content;max-width:320px;padding:8px 12px;border-radius:8px;background:#0d162e;color:#fff;font-size:13px;line-height:18px;font-weight:400;white-space:normal;box-shadow:0 4px 16px rgba(13,22,46,.2);pointer-events:none;z-index:20}
 .cm-sk{animation:cmsk 1.2s ease-in-out infinite}@keyframes cmsk{50%{opacity:.45}}
 .cm-sugg:hover{background:#f3f6ff!important}
 .cm-mchip:hover{border-color:#3686ff!important}.cm-chip:hover{border-color:#c0c9dd!important;background:#f3f5fa!important}
 .cm-opt:hover{border-color:#006cfd!important}
 .cm-scen:hover{background:#3a4560!important}
-body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005ede!important}.mp-b:hover .mp-p{color:#ffffff!important}.mp-b:hover .mp-c{background:#d9e8ff!important;color:#005ede!important}.mp-b:active .mp-bl{background:#0253c4!important;border-color:#0253c4!important}.mp-b:hover{opacity:1!important;z-index:4}</style>
+body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005ede!important}.mp-b:hover .mp-p{color:#ffffff!important}.mp-b:hover .mp-c{background:#d9e8ff!important;color:#005ede!important}.mp-b:active .mp-bl{background:#0253c4!important;border-color:#0253c4!important}.mp-b:hover{opacity:1!important;z-index:4}.cm-tip{cursor:help}.cm-tipbox{position:relative;z-index:2}.cm-tip:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 6px);width:max-content;max-width:300px;padding:8px 12px;border-radius:8px;background:#0d162e;color:#fff;font-size:13px;line-height:18px;font-weight:400;white-space:normal;text-align:left;box-shadow:0 4px 16px rgba(13,22,46,.2);pointer-events:none;z-index:20}.cm-tip-u{text-decoration:underline dotted #98a0b4;text-underline-offset:3px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -280,7 +281,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div aria-label="Загрузка" style="display: flex; flex-direction: column; row-gap: 32px"><sc-for list="{{ skel }}" as="k" hint-placeholder-count="3"><div style="{{ k.wrap }}"><span style="{{ k.photo }}"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span class="cm-sk" style="height: 24px; width: 70%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 28px; width: 45%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 16px; width: 60%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 16px; width: 80%; border-radius: 6px; background: #eef1f7"></span><span class="cm-sk" style="height: 56px; width: 100%; border-radius: 8px; background: #eef1f7"></span></span></div></sc-for></div></sc-if>
 <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; row-gap: 12px">
 <sc-for list="{{ entries }}" as="e" hint-placeholder-count="2">
-<sc-if value="{{ e.head }}" hint-placeholder-val="{{ false }}"><div style="{{ e.headStyle }}"><div style="display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; font-weight: 700; color: #0d162e"><sc-if value="{{ e.like }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M5 5.49192L7.70993 1.39465C8.07985 0.835916 8.70465 0.5 9.37397 0.5L9.98352 0.5C10.5349 0.5 10.9819 0.947715 10.9819 1.5V5.5L14.0013 5.5C15.4197 5.5 16.3858 6.93986 15.8501 8.25537L13.5606 13.8777C13.4073 14.254 13.0419 14.5 12.6362 14.5L5 14.4919L5 5.49192Z" fill="#F5631A"/><path d="M2.99506 5.5L0.998352 5.5C0.446978 5.5 6.59153e-07 5.94771 6.10951e-07 6.5L0 13.5C-4.82027e-08 14.0523 0.446978 14.5 0.998352 14.5L2.99506 14.5L2.99506 5.5Z" fill="#F5631A"/></svg></sc-if>{{ e.title }}</div><div style="margin-top: 2px; font-size: 14px; line-height: 20px; color: #697797">{{ e.sub }}</div></div></sc-if>
+<sc-if value="{{ e.head }}" hint-placeholder-val="{{ false }}"><div style="{{ e.headStyle }}"><div style="display: flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; font-weight: 700; color: #0d162e"><sc-if value="{{ e.like }}" hint-placeholder-val="{{ false }}"><span class="cm-tipb" data-tip="{{ likeTip }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" style="flex: none"><path d="M5 5.49192L7.70993 1.39465C8.07985 0.835916 8.70465 0.5 9.37397 0.5L9.98352 0.5C10.5349 0.5 10.9819 0.947715 10.9819 1.5V5.5L14.0013 5.5C15.4197 5.5 16.3858 6.93986 15.8501 8.25537L13.5606 13.8777C13.4073 14.254 13.0419 14.5 12.6362 14.5L5 14.4919L5 5.49192Z" fill="#F5631A"/><path d="M2.99506 5.5L0.998352 5.5C0.446978 5.5 6.59153e-07 5.94771 6.10951e-07 6.5L0 13.5C-4.82027e-08 14.0523 0.446978 14.5 0.998352 14.5L2.99506 14.5L2.99506 5.5Z" fill="#F5631A"/></svg></span></sc-if>{{ e.title }}</div><div style="margin-top: 2px; font-size: 14px; line-height: 20px; color: #697797">{{ e.sub }}</div></div></sc-if>
 <sc-if value="{{ e.plain }}" hint-placeholder-val="{{ true }}"><div onMouseEnter="{{ e.enter }}" onMouseLeave="{{ e.leave }}" style="{{ e.plate }}"><dc-import name="ListingCard" item="{{ e.item }}" hint-size="381px,362px"></dc-import></div></sc-if>
 <sc-if value="{{ e.rich }}" hint-placeholder-val="{{ false }}"><div onMouseEnter="{{ e.enter }}" onMouseLeave="{{ e.leave }}" style="{{ e.plate }}"><dc-import name="RichCard" item="{{ e.item }}" hint-size="381px,560px"></dc-import></div></sc-if>
 <sc-if value="{{ e.richH }}" hint-placeholder-val="{{ false }}"><div onMouseEnter="{{ e.enter }}" onMouseLeave="{{ e.leave }}" style="{{ e.plate }}"><dc-import name="RichRow" item="{{ e.item }}" hint-size="740px,340px"></dc-import></div></sc-if>
@@ -463,14 +464,14 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="margin-bottom: 12px; color: #697797">{{ item.address }}</div>
 <div style="margin: -12px 0 12px">
 <sc-if value="{{ item.fit }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
-<div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
+<div class="cm-tipbox" style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
+<div style="min-width: 0"><b class="cm-tip cm-tip-u" data-tip="{{ item.fitTip }}">{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · <span class="cm-tip cm-tip-u" data-tip="{{ item.matchTip }}">{{ item.matchText }}</span></span></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: {{ haveTop }}; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
-<sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
+<div class="cm-tipbox" style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
+<sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span class="cm-tip" data-tip="{{ c.tip }}" style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ item.quote }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Из описания: «{{ item.quote }}»</div></sc-if>
@@ -502,14 +503,14 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 <div style="color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ item.address }}</div>
 </div>
 <sc-if value="{{ item.fit }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
-<div style="min-width: 0"><b>{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · {{ item.matchText }}</span></sc-if></div>
+<div class="cm-tipbox" style="display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 20px">
+<div style="min-width: 0"><b class="cm-tip cm-tip-u" data-tip="{{ item.fitTip }}">{{ item.fit }}</b><sc-if value="{{ item.matchText }}" hint-placeholder-val="{{ true }}"><span style="color: #697797"> · <span class="cm-tip cm-tip-u" data-tip="{{ item.matchTip }}">{{ item.matchText }}</span></span></sc-if></div>
 </div>
 </sc-if>
 <sc-if value="{{ item.have }}" hint-placeholder-val="{{ true }}"><div style="margin-top: {{ haveTop }}; font-size: 13px; line-height: 18px; color: #697797; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Есть: {{ item.have }}</div></sc-if>
 <sc-if value="{{ hasGaps }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
-<sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
+<div class="cm-tipbox" style="display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px">
+<sc-for list="{{ gaps }}" as="c" hint-placeholder-count="2"><span class="cm-tip" data-tip="{{ c.tip }}" style="{{ c.style }}"><span style="{{ c.iconStyle }}">{{ c.icon }}</span>{{ c.text }}</span></sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ item.quote }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #697797; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Из описания: «{{ item.quote }}»</div></sc-if>
@@ -782,7 +783,16 @@ class Component extends DCLogic {
       // Сниппет: одна строка вердикта, что уже есть (без площади и этажа: они в заголовке), что проверить
       const ar = areaChip(f), fl = floorChip(f);
       const have = reqs.filter(c => c[0] === 'ok').map(c => lc(c[1]).replace(/^есть /, ''));
-      const gaps = [ar, fl, ...reqs].filter(c => c[0] === 'warn' || c[0] === 'no').concat(reqs.filter(c => c[0] === 'unk'));
+      // Тултипы: что требуется для бизнеса и что с этим делать
+      const NEED = r => r.startsWith('power') ? 'от ' + r.slice(5) + ' кВт' : r === 'ceil25' ? 'потолки от 2,5 м' : r === 'ceil27' ? 'потолки от 2,7 м' : r === 'area' ? B.area[0] + '–' + B.area[1] + ' м²' : r === 'floor' ? 'первый этаж'
+        : { street: 'вход с улицы', sep: 'отдельный вход', wet: 'вода и канализация', vent: 'вытяжная вентиляция', windows: 'витринные окна', firstline: 'первая линия домов', resid: 'жилые дома рядом' }[r];
+      const FIX = r => r.startsWith('power') ? 'Мощность иногда можно добавить через собственника и сетевую компанию, но это время и деньги.' : r.startsWith('ceil') ? 'Потолки не поменять: проверьте, хватит ли такой высоты.'
+        : { area: 'Площадь отличается от обычной для такого бизнеса: прикиньте, поместитесь ли и не переплатите ли.', floor: 'Не первый этаж: посетителям сложнее найти вход.', street: 'Вход со двора: меньше случайных посетителей.', sep: 'Вход общий с другими арендаторами.',
+          wet: 'Воду подвести можно, но это дорого и нужно согласие собственника.', vent: 'Вытяжку можно сделать, если собственник разрешит вывести короб на фасад.', windows: 'Без витрин помещение хуже видно с улицы.', firstline: 'Не первая линия: меньше прохожих.', resid: 'Рядом нет жилья: меньше постоянных клиентов.' }[r];
+      const tipOf = (c, r) => c[0] === 'unk' ? 'Продавец не указал это в объявлении. Для ' + B.gen + ' нужно: ' + NEED(r) + '. Уточните при звонке.'
+        : c[0] === 'ok' ? 'Совпадает: для ' + B.gen + ' нужно ' + NEED(r) + '.' : 'Не совпадает: для ' + B.gen + ' нужно ' + NEED(r) + '. ' + FIX(r);
+      const keyed = [[ar, 'area'], [fl, 'floor'], ...reqs.map((c, i) => [c, B.need[i]])];
+      const gaps = keyed.filter(([c]) => c[0] === 'warn' || c[0] === 'no').concat(keyed.filter(([c, r]) => c[0] === 'unk' && r !== 'area' && r !== 'floor')).map(([c, r]) => [c[0], c[1], tipOf(c, r)]);
       it.have = have.join(', ');
       it.gaps = gaps.slice(0, 4);
       it.matchText = '';
@@ -794,6 +804,13 @@ class Component extends DCLogic {
         // Вердикт уже в заголовке группы: в сниппете причина и сколько требований совпало
         const why = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Продавец указал подходящее назначение' : t.reco ? 'Продавец пишет, что подойдёт под ' + B.acc : '';
         const cnt = m.ok + ' из ' + m.total + ' требований';
+        const NM = r => r === 'area' ? 'площадь' : lc(REQ[r]);
+        const ks = ['area', ...active], by = st => m.parts.map((p, i) => st.includes(p[0]) ? NM(ks[i]) : null).filter(Boolean);
+        const okL = by(['ok']), badL = by(['warn', 'no']), unkL = by(['unk']);
+        const mt = 'Считаем по требованиям, отмеченным в фильтрах. ' + (okL.length ? 'Совпадает: ' + okL.join(', ') + '. ' : '') + (badL.length ? 'Не совпадает: ' + badL.join(', ') + '. ' : '') + (unkL.length ? 'Не указано в объявлении: ' + unkL.join(', ') + '.' : '');
+        it.fitTip = t.past ? 'Так написано в объявлении: здесь уже работал похожий бизнес. Обычно это значит, что нужные коммуникации уже есть.'
+          : t.spec ? 'Продавец отметил подходящий вид деятельности в параметрах объявления.' : t.reco ? 'Продавец сам пишет в описании, что помещение подойдёт под ' + B.acc + '.' : mt;
+        it.matchTip = mt;
         if (why) { it.fit = why; it.matchText = cnt; } else it.fit = 'Совпадает ' + cnt;
         it.desc = '';
         return it;
@@ -802,12 +819,14 @@ class Component extends DCLogic {
       it.fitTone = t.tier === 1 ? 'ok' : t.tier === 2 ? 're' : 'low';
       it.good = t.tier === 1;
       // Вердикт уже в заголовке группы: в сниппете только причина, если она что-то добавляет
+      it.fitTip = t.past ? 'Так написано в объявлении: здесь уже работал похожий бизнес.' : t.spec ? 'Продавец отметил подходящий вид деятельности в параметрах объявления.' : 'Важные для ' + B.gen + ' требования не совпадают: смотрите метки ниже.';
       it.fit = t.past ? 'Тут уже работал похожий бизнес' : t.spec ? 'Продавец указал подходящее назначение' : t.tier === 3 && gaps.some(c => c[0] !== 'unk') ? 'Не хватает важного для ' + B.gen : '';
       it.desc = it.quote ? '' : it.desc;
       if (it.fitTone === 'ok' && gaps.some(c => c[0] !== 'unk')) it.fitTone = 're';
       if (isV3) {
         const got = PRI.filter(p => pri.includes(p[0]) && priOk(p[0], f)).map(p => lc(p[1]));
-        if (got.length) { if (it.fit) it.matchText = 'ваше: ' + got.join(', '); else it.fit = 'Ваше: ' + got.join(', '); }
+        const gt = 'Совпадает с тем, что вы отметили важным в помощнике подбора.';
+        if (got.length) { if (it.fit) { it.matchText = 'ваше: ' + got.join(', '); it.matchTip = gt; } else { it.fit = 'Ваше: ' + got.join(', '); it.fitTip = gt; } }
         it.desc = '';
       }
       return it;
@@ -1177,7 +1196,7 @@ class Component extends DCLogic {
     };
     return {
       ...filterVals, ...searchVals, ...geoVals, ...allVals,
-      showCounter: !(isV2 && selected == null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
+      likeTip: 'Таким значком мы отмечаем помещения, где совпадают все отмеченные требования или уже работал такой же бизнес. Он же стоит на пинах карты.', showCounter: !(isV2 && selected == null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
       total: (listN ?? total) + ' ' + plural(listN ?? total, ['объект', 'объекта', 'объектов']) + ' списком',
       hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ mode: 'prod', selected: 4, tys: [], af: '', at: '', reqOff: [] }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
       bizChips, bizSeg, reqChips, reqTitle: 'Требования ' + B.gen + ':',
@@ -1250,7 +1269,7 @@ class Component extends DCLogic {
       : 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover';
     const TONE = { ok: ['✓', '#1aa84a'], re: ['↻', '#006cfd'], low: ['!', '#97a0b8'] }[item.fitTone || 'low'];
     const IC = { warn: ['!', '#ec6a00', '#fff3e6'], no: ['✕', '#e0322b', '#fdeceb'], unk: ['?', '#97a0b8', '#f3f5fa'] };
-    const gaps = (item.gaps || []).map(([k, text]) => ({ text, icon: IC[k][0],
+    const gaps = (item.gaps || []).map(([k, text, tip]) => ({ text, tip: tip || '', icon: IC[k][0],
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
@@ -1273,7 +1292,7 @@ class Component extends DCLogic {
     const frameStyle = s ? 'position: absolute; top: 0; left: -88px; width: 440px; height: 220px; overflow: hidden' : 'position: absolute; inset: 0';
     const TONE = { ok: ['✓', '#1aa84a'], re: ['↻', '#006cfd'], low: ['!', '#97a0b8'] }[item.fitTone || 'low'];
     const IC = { warn: ['!', '#ec6a00', '#fff3e6'], no: ['✕', '#e0322b', '#fdeceb'], unk: ['?', '#97a0b8', '#f3f5fa'] };
-    const gaps = (item.gaps || []).map(([k, text]) => ({ text, icon: IC[k][0],
+    const gaps = (item.gaps || []).map(([k, text, tip]) => ({ text, tip: tip || '', icon: IC[k][0],
       style: 'display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: ' + IC[k][2] + '; font-size: 12px; line-height: 16px; color: #0d162e',
       iconStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; background: ' + IC[k][1] + '; color: #ffffff; font-size: 10px; line-height: 14px; font-weight: 700' }));
     const fitIcon = 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: ' + TONE[1] + '; color: #ffffff; font-size: 11px; line-height: 16px; font-weight: 700';
