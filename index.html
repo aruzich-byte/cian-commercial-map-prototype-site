@@ -1159,7 +1159,9 @@ class Component extends DCLogic {
     const LEAFBIZ = {}; BIZ.forEach(b => { LEAFBIZ[b.leaf] = b.k; });
     const bizOn = isV2 && !!biz;
     const offBiz = bizOn ? { biz: null, selected: null, reqOff: [], af: '', at: '', bucket: null } : {};
-    const pickPop = k => () => { const nx = SELK.includes(k) ? SELK.filter(x => x !== k) : [...SELK, k];
+    // Несколько типов бизнеса можно выбрать только внутри одной группы дерева (например, «Общественное питание»); выбор из другой группы заменяет набор
+    const GROUPOF = {}; PTREE.forEach(c => (c.items || []).forEach(it => { if (LEAFBIZ[it.n]) GROUPOF[LEAFBIZ[it.n]] = c.n; }));
+    const pickPop = k => () => { const same = SELK.filter(x => GROUPOF[x] === GROUPOF[k]); const nx = SELK.includes(k) ? SELK.filter(x => x !== k) : [...same, k];
       if (!nx.length) return this.setState({ biz: null, bizs: [], selected: null, tys: [], typ: '', af: '', at: '', reqOff: [] });
       const bs = nx.map(x => BIZ.find(b => b.k === x));
       this.setState({ biz: nx[0], bizs: nx, tys: [], typ: '', af: String(Math.min(...bs.map(b => b.area[0]))), at: String(Math.max(...bs.map(b => b.area[1]))), selected: null, bucket: null, sQ: '', sText: '', sFocus: false, mf: { ...(this.state.mf || {}), 'Назначение|sel': [] } }); };
