@@ -200,7 +200,7 @@ body{margin:0}.mp-b:hover .mp-bl{background:#005ede!important;border-color:#005e
 </sc-if>
 <sc-if value="{{ showReq }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 60px 16px; box-sizing: border-box; font-size: 14px; line-height: 20px">
-<span style="margin-right: 4px; color: #697797">{{ reqTitle }}</span>
+
 <sc-for list="{{ reqChips }}" as="r" hint-placeholder-count="6"><button type="button" class="cm-chip" onClick="{{ r.toggle }}" style="{{ r.style }}"><span style="{{ r.boxStyle }}">{{ r.mark }}</span>{{ r.label }}</button></sc-for>
 <span style="margin-left: 4px; font-size: 13px; color: #97a0b8">Снимите то, что для вас не важно</span>
 </div>
@@ -692,7 +692,7 @@ class Component extends DCLogic {
   }
   constructor(props) {
     super(props);
-    this.state = { hov: null, mz: 1, mx: 0, my: 0, tys: [], mfOpen: false, mf: {}, ptOpen: false, ptQ: '', ptExp: {}, dtOpen: false, amAll: false, mode: 'v1', biz: null, selected: null, viewed: [], gi: {}, favs: [], gm: null, hid: [], pv: null, toast: '', settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h', dd: null, tmode: 'type', tq: '', tExp: {}, pf: '', pt: '', pu: 'all', af: '', at: '', own: false, geoOpen: false, gTab: 'raion', gR: [], gM: [], gMin: '', gText: '', sFocus: false, sText: '', sQ: '', hist: [], typ: '', f1: false, loading: false };
+    this.state = { hov: null, mz: 1, mx: 0, my: 0, tys: [], mfOpen: false, mf: {}, ptOpen: false, ptQ: '', ptExp: {}, dtOpen: false, amAll: false, mode: 'v1', biz: null, selected: null, viewed: [], gi: {}, favs: [], gm: null, hid: [], pv: null, toast: '', settings: false, reqOff: [], step: 1, bucket: null, pri: [], layers: ['works'], snip: 'h', dd: null, bizs: [], tmode: 'type', tq: '', tExp: {}, pf: '', pt: '', pu: 'all', af: '', at: '', own: false, geoOpen: false, gTab: 'raion', gR: [], gM: [], gMin: '', gText: '', sFocus: false, sText: '', sQ: '', hist: [], typ: '', f1: false, loading: false };
   }
   renderVals() {
     // 400 реальных объявлений аренды коммерческой в СПб с cian.ru (07.12 и 10.12.2026), карта СПб, зум 11.
@@ -752,13 +752,19 @@ class Component extends DCLogic {
     const PSN = 'Помещение свободного назначения';
     const PRESET_T = { coffee: ['Общепит', 'Торговая площадь', PSN], pvz: ['Торговая площадь', PSN], kids: [PSN, 'Офис'], beauty: [PSN, 'Бытовые услуги', 'Торговая площадь'], shop: ['Торговая площадь', PSN] };
     const TY = tys.length ? tys : (typ ? [typ === 'ПСН' ? PSN : typ] : []);
-    const B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
+    let B = BIZ.find(b => b.k === biz) || BIZ[0], bi = BIZ.indexOf(B);
     // Вариант 1 = бывшие 1 и 2: требования бизнеса как фильтры + выдача, разделённая на «подходит» и «почти»
     const isProd = mode === 'prod', isV1 = false, isV2 = mode === 'v1' || mode === 'v2', isV3 = mode === 'v3';
     // Вариант 1 без выбранного бизнеса: нулевое состояние, обычная неотфильтрованная выдача
     const noBiz = isV2 && !biz;
+    // Несколько типов бизнеса (Вариант 1): помещение подходит, если подходит хотя бы под один из них; требования-чипсы объединяются
+    const SELK = biz ? (isV2 && (this.state.bizs || []).includes(biz) ? this.state.bizs : [biz]) : [];
+    const SELB = SELK.map(k => BIZ.find(b => b.k === k)).filter(Boolean), B0 = B, MULTI = SELB.length > 1;
+    const NEEDU = []; SELB.forEach(b => b.need.forEach(r => { if (!NEEDU.includes(r)) NEEDU.push(r); }));
+    const orJoin = a => a.length < 2 ? (a[0] || '') : a.length > 3 ? a.slice(0, 2).join(', ') + ' и ещё ' + (a.length - 2) : a.slice(0, -1).join(', ') + ' или ' + a[a.length - 1];
+    const ACCU = MULTI ? orJoin(SELB.map(b => b.acc)) : B.acc;
     // Вариант 1: ищут либо по типу помещения, либо по назначению. Назначение само сужает типы, но в фильтре «Тип» они не отмечаются
-    const TYF = TY.length ? TY : (isV2 && biz ? (B.tys || PRESET_T[biz] || []) : []);
+    const TYF = TY.length ? TY : (isV2 && biz ? [...new Set(SELB.flatMap(b => b.tys || PRESET_T[b.k] || []))] : []);
     const fact = k => { const f = X[k][0]; return { street: f[0], sep: f[1], wet: f[2], vent: f[3], power: f[4], ceil: f[5], windows: f[6], firstline: f[7], resid: f[8], floor: f[9], area: f[10], rate: f[11], vat: f[12], grace: f[13], cond: f[14] }; };
     const tag = k => { if (bi >= 5) { const sp = (MF[k] || {}).sp || [], cs = PLEAF[B.leaf] || [], spec = sp.some(c => cs.includes(c)); return { tier: spec ? 1 : 2, score: spec ? 60 : 30, past: false, reco: false, spec, quote: '' }; } const t = X[k][1][bi]; return { tier: t[0], score: t[1], past: !!t[2], reco: !!t[3], spec: !!t[4], quote: t[5] }; };
     const req = (r, f) => {
@@ -780,7 +786,8 @@ class Component extends DCLogic {
     const okShare = k => { const f = fact(k), cs = [areaChip(f), ...B.need.map(r => req(r, f))]; return cs.filter(c => c[0] === 'unk').length <= 2 ? 1 : 0; };
     const condOk = k => condChip(fact(k))[0] === 'ok';
     const tierE = k => { let t = tag(k).tier; if (t === 1 && (badOf(k) || okShare(k) < 0.7 || !condOk(k))) t = 2; if (t === 2 && badOf(k, true)) t = 3; return t; };
-    const active = noBiz ? [] : isV2 ? B.need.filter(r => !reqOff.includes(r)) : B.need;
+    let active = noBiz ? [] : isV2 ? B.need.filter(r => !reqOff.includes(r)) : B.need;
+    const useBiz = b => { B = b; bi = BIZ.indexOf(b); active = noBiz ? [] : isV2 ? b.need.filter(r => !reqOff.includes(r)) : b.need; };
     const match = k => {
       const f = fact(k), rs = active.map(r => req(r, f)), a = areaChip(f);
       const parts = [a, ...rs];
@@ -789,11 +796,13 @@ class Component extends DCLogic {
       return { pct, ok, total: parts.length, unk: rs.map((p, i) => p[0] === 'unk' ? active[i] : null).filter(Boolean), parts };
     };
     // Группа в объединённом варианте: 1 подходит, 2 почти, 3 не показываем
-    const grp = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length + (floorChip(fact(k))[0] === 'warn' ? 1 : 0) + (condChip(fact(k))[0] !== 'ok' && condChip(fact(k))[0] !== 'unk' ? 1 : 0), no = m.parts.some(p => p[0] === 'no');
+    const grp1 = k => { const m = match(k), t = tag(k), bad = m.parts.filter(p => p[0] === 'warn' || p[0] === 'no').length + (floorChip(fact(k))[0] === 'warn' ? 1 : 0) + (condChip(fact(k))[0] !== 'ok' && condChip(fact(k))[0] !== 'unk' ? 1 : 0), no = m.parts.some(p => p[0] === 'no');
       const unk = m.parts.filter(p => p[0] === 'unk').length, sure = unk <= 2 && m.ok >= 1;
       if (!bad && sure && condOk(k)) return 1;
       if (sure && !m.parts.some(p => p[0] === 'warn' || p[0] === 'no')) return 2;
       return (m.pct >= 50 || t.tier === 1) ? 2 : 3; };
+    const BEST = {}, GC = {};
+    const grp = k => { if (!MULTI) return grp1(k); if (GC[k] != null) return GC[k]; let best = 4, bb = B0; SELB.forEach(b => { useBiz(b); const g = grp1(k); if (g < best) { best = g; bb = b; } }); useBiz(B0); BEST[k] = bb; GC[k] = best; return best; };
     const rates = D.map((_, k) => fact(k).rate).filter(Boolean).sort((a, b) => a - b), median = rates[Math.floor(rates.length / 2)];
     const priOk = (p, f) => p === 'traffic' ? (f.firstline === 1 || f.windows === 1 || f.street === 1) : p === 'resid' ? f.resid === 1 : p === 'ready' ? (f.wet === 1 && (f.vent === 1 || (f.power || 0) >= 10)) : (f.rate || 1e12) <= median;
     const inBucket = k => { if (!bucket) return true; const b = B.buckets[bucket - 1], a = fact(k).area; return a != null && a >= b[0] && a <= b[1]; };
@@ -907,7 +916,8 @@ class Component extends DCLogic {
         menu: gm === k, toggleMenu: () => this.setState({ gm: S().gm === k ? null : k }), closeMenu: () => this.setState({ gm: null }),
         hide: () => this.setState({ gm: null, hid: [...(S().hid || []), k] }),
         report: () => { this.setState({ gm: null, toast: 'Спасибо! Жалобу проверят модераторы' }); clearTimeout(this._toastT); this._toastT = setTimeout(() => this.setState({ toast: '' }), 2500); } }; };
-    const rich = (k) => {
+    const rich = k => { if (!MULTI || !isV2) return rich0(k); grp(k); useBiz(BEST[k]); try { return rich0(k); } finally { useBiz(B0); } };
+    const rich0 = (k) => {
       const f = fact(k), t = tag(k), it = base(k);
       it.gal = gal(k, 210);
       it.rateText = f.rate ? fmt(f.rate) + ' ₽ за м² в год' + (f.vat === 'included' ? ' · НДС включён' : f.vat === 'usn' ? ' · УСН, без НДС' : '') + (f.grace ? ' · Есть каникулы' : '') : '';
@@ -1029,7 +1039,7 @@ class Component extends DCLogic {
       open = true;
       let ks = scope;
       if (isV3) ks = scope.filter(v3fit).sort((a, b) => v3rank(b) - v3rank(a));
-      const T = isV2 ? [[1, 'Подходит под ' + B.acc, 'Совпадают отмеченные требования, ремонт делать не нужно', ''],
+      const T = isV2 ? [[1, 'Подходит под ' + ACCU, 'Совпадают отмеченные требования, ремонт делать не нужно', ''],
         [2, 'Почти подходит', 'Нужен ремонт, чего-то не хватает или продавец не указал: в карточке видно, что именно', '']]
         : [[1, 'Подходит под ' + B.acc, 'Похожий бизнес уже работал или продавец указал этот вид деятельности, требования совпадают, ремонт не нужен', '#effaf2'],
         [2, 'Можно переделать', 'Площадь, этаж и вход подходят, остальное можно доделать или уточнить', '#f2f7ff'],
@@ -1059,7 +1069,7 @@ class Component extends DCLogic {
       pvData = { ...gal(k, 160), url: it.url, price: it.price, rate: it.rateText, metro: it.metro, walk: it.walk,
         feats: it.features.split('･').map((t, j) => ({ t: t.trim(), sep: j > 0 })),
         metroStyle: 'flex: none; margin-right: 4px; color: ' + it.metroColor,
-        label: gr === 1 ? 'Подходит под ' + B.acc : gr === 2 ? 'Почти подходит' : '',
+        label: gr === 1 ? 'Подходит под ' + (MULTI ? BEST[k].acc : B.acc) : gr === 2 ? 'Почти подходит' : '',
         labelStyle: 'display: inline-flex; align-items: center; height: 24px; box-sizing: border-box; padding: 4px 8px; border-radius: 48px; font-size: 14px; line-height: 20px; white-space: nowrap; ' + (gr === 1 ? 'background: #e1f6d9; color: #227e01' : 'background: #e1e6f4; color: #0d162e'),
         more: pn > 1 ? 'Ещё ' + (pn - 1) + ' ' + plural(pn - 1, ['помещение', 'помещения', 'помещений']) + ' в этом здании' : '',
         enter: () => clearTimeout(this._pvT), leave: pvLeave,
@@ -1075,7 +1085,7 @@ class Component extends DCLogic {
     const bizSeg = POPB.map(b => ({ name: b.name, pick: pickBiz(b.k), style: 'height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: ' + (b.k === biz ? '#ffffff' : 'transparent') + '; box-shadow: ' + (b.k === biz ? '0 1px 4px rgba(0,0,0,.12)' : 'none') + '; color: #0d162e; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; cursor: pointer' }));
     const CHK = 'url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNMTQuMjA3MSA0Ljg1MzU0TDYuNDk5OTUgMTIuNTYwN0wxLjc5Mjg1IDcuODUzNTRMMy4yMDcwNiA2LjQzOTMzTDYuNDk5OTUgOS43MzIyMkwxMi43OTI4IDMuNDM5MzNMMTQuMjA3MSA0Ljg1MzU0WiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=) center / 16px 16px no-repeat';
     const boxStyle = on => 'flex: none; display: inline-flex; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: ' + (on ? '0' : '2px solid #d3d8e1') + '; background: ' + (on ? '#0054fd ' + CHK : '#ffffff') + '; font-size: 0';
-    const reqChips = noBiz ? [] : B.need.map(r => { const on = !reqOff.includes(r); return { label: REQ[r], mark: '', style: chipStyle(on), boxStyle: boxStyle(on), toggle: () => this.setState({ reqOff: on ? [...reqOff, r] : reqOff.filter(x => x !== r) }) }; });
+    const reqChips = noBiz ? [] : NEEDU.map(r => { const on = !reqOff.includes(r); return { label: REQ[r], mark: '', style: chipStyle(on), boxStyle: boxStyle(on), toggle: () => this.setState({ reqOff: on ? [...reqOff, r] : reqOff.filter(x => x !== r) }) }; });
 
     // Подсказка на карте
     const left = open ? listW + 16 : (isV3 && step < 4 && selected == null) ? 430 : 16;
@@ -1149,14 +1159,17 @@ class Component extends DCLogic {
     const LEAFBIZ = {}; BIZ.forEach(b => { LEAFBIZ[b.leaf] = b.k; });
     const bizOn = isV2 && !!biz;
     const offBiz = bizOn ? { biz: null, selected: null, reqOff: [], af: '', at: '', bucket: null } : {};
-    const pickPop = k => () => this.setState(biz === k ? Object.assign({ biz: null, selected: null, tys: [], typ: '', af: '', at: '', reqOff: [] }) : Object.assign(preset(k), { tys: [], typ: '', mf: { ...(this.state.mf || {}), 'Назначение|sel': [] } }));
+    const pickPop = k => () => { const nx = SELK.includes(k) ? SELK.filter(x => x !== k) : [...SELK, k];
+      if (!nx.length) return this.setState({ biz: null, bizs: [], selected: null, tys: [], typ: '', af: '', at: '', reqOff: [] });
+      const bs = nx.map(x => BIZ.find(b => b.k === x));
+      this.setState({ biz: nx[0], bizs: nx, tys: [], typ: '', af: String(Math.min(...bs.map(b => b.area[0]))), at: String(Math.max(...bs.map(b => b.area[1]))), selected: null, bucket: null, sQ: '', sText: '', sFocus: false, mf: { ...(this.state.mf || {}), 'Назначение|sel': [] } }); };
     const setPSel = arr => this.setState(Object.assign({}, offBiz, { tys: [], typ: '', selected: null, mf: { ...(this.state.mf || {}), 'Назначение|sel': arr } }));
-    const leafOn = n => LEAFBIZ[n] ? (bizOn && biz === LEAFBIZ[n]) : PSEL.includes(n);
+    const leafOn = n => LEAFBIZ[n] ? (bizOn && SELK.includes(LEAFBIZ[n])) : PSEL.includes(n);
     const togPLeaf = n => LEAFBIZ[n] ? pickPop(LEAFBIZ[n])() : setPSel(PSEL.includes(n) ? PSEL.filter(x => x !== n) : [...PSEL, n]);
     const tRow = lvl => 'display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 0 4px ' + (lvl * 28) + 'px; box-sizing: border-box';
     const tMix = 'flex: none; display: inline-flex; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: 0; background: #0054fd linear-gradient(#ffffff, #ffffff) center / 10px 2px no-repeat; font-size: 0';
     const pRows = [], pq = (pTq || '').trim().toLowerCase();
-    const leafRow = (it, lvl) => ({ label: it.n, box: radio(leafOn(it.n)), row: tRow(lvl), chev: false, rot: '0deg', toggle: () => togPLeaf(it.n), exp: () => togPLeaf(it.n) });
+    const leafRow = (it, lvl) => ({ label: it.n, box: boxStyle(leafOn(it.n)), row: tRow(lvl), chev: false, rot: '0deg', toggle: () => togPLeaf(it.n), exp: () => togPLeaf(it.n) });
     const BTREE = PTREE.filter(c => c.items);
     if (pq) BTREE.forEach(c => c.items.forEach(it => { if (lcz(it.n).includes(lcz(pq)) || lcz(c.n).includes(lcz(pq))) pRows.push(leafRow(it, 0)); }));
     else BTREE.forEach(c => {
@@ -1177,12 +1190,12 @@ class Component extends DCLogic {
       resetPrice: () => this.setState({ pf: '', pt: '' }), resetArea: () => this.setState({ af: '', at: '' }),
       own, toggleOwn: () => this.setState({ own: !own }), ownMark: '',
       ownBox: boxStyle(own),
-      typeLabel: isV2 && biz ? 'Под ' + B.acc : isV2 && PSEL.length ? PSEL[0] + (PSEL.length > 1 ? ' +' + (PSEL.length - 1) : '') : TY.length ? (TY[0] === PSN ? 'ПСН' : TY[0]) + (TY.length > 1 ? ' +' + (TY.length - 1) : '') : (isProd ? 'Офис' : 'Все типы'),
+      typeLabel: isV2 && biz ? 'Под ' + B.acc + (MULTI ? ' +' + (SELB.length - 1) : '') : isV2 && PSEL.length ? PSEL[0] + (PSEL.length > 1 ? ' +' + (PSEL.length - 1) : '') : TY.length ? (TY[0] === PSN ? 'ПСН' : TY[0]) + (TY.length > 1 ? ' +' + (TY.length - 1) : '') : (isProd ? 'Офис' : 'Все типы'),
       tSeg: isV2, tTypeTab: !isV2 || tmode !== 'purpose', tPurpTab: isV2 && tmode === 'purpose', typeDdW: isV2 ? '336px' : '300px',
       tTabType: () => this.setState({ tmode: 'type' }), tTabPurp: () => this.setState({ tmode: 'purpose' }),
       tTabTypeStyle: seg(tmode !== 'purpose', 'l'), tTabPurpStyle: seg(tmode === 'purpose', 'r'),
       tNote: !isV2 ? '' : tmode !== 'purpose' ? (biz ? 'Сейчас ищем под ' + B.acc + '. Если выбрать тип помещения, тип бизнеса сбросится' : PSEL.length ? 'Сейчас ищем по типу бизнеса. Если выбрать тип помещения, тип бизнеса сбросится' : 'Отметьте один или несколько типов') : (TY.length ? 'Сейчас ищем по типу помещения: ' + TY.map(x => x === PSN ? 'ПСН' : lc(x)).join(', ') + '. Если выбрать тип бизнеса, тип помещения сбросится' : ''),
-      popChips: POPB.map(b => ({ name: b.name, style: chipStyle(bizOn && biz === b.k), pick: pickPop(b.k) })),
+      popChips: POPB.map(b => ({ name: b.name, style: chipStyle(bizOn && SELK.includes(b.k)), pick: pickPop(b.k) })),
       popNote: bizOn ? 'Подбираем под ' + B.acc + ' по требованиям: ' + { coffee: 'вода, вытяжка, от 15 кВт', pvz: 'первый этаж, вход с улицы, от 30 м²', kids: 'потолки от 2,7 м, санузел, отдельный вход', beauty: 'вода, вентиляция, от 10 кВт', shop: 'первый этаж, витрины, вход с улицы' }[biz] : 'Подберём по требованиям бизнеса, даже если раньше там было другое',
       pRows, pNoRows: !pRows.length, tq: pTq, setTq: e => this.setState({ tq: e && e.target ? e.target.value : '' }),
       allNote: PSEL.length ? 'Выбрано: ' + PSEL.join(', ') : 'Покажем помещения, которые собственник предлагает под такой бизнес',
@@ -1294,7 +1307,7 @@ class Component extends DCLogic {
     let mfi = 0;
     // Требования бизнеса отмечены в имеющихся полях модалки и связаны с рядом требований (без жёсткого отсева)
     const RQM = { 'Вход/С улицы': 'street', 'Вход/Отдельный вход': 'sep', 'Линия домов/Первая': 'firstline' };
-    const rqOf = (label, o) => { const r = RQM[label + '/' + o]; return isV2 && !noBiz && r && B.need.includes(r) ? r : null; };
+    const rqOf = (label, o) => { const r = RQM[label + '/' + o]; return isV2 && !noBiz && r && NEEDU.includes(r) ? r : null; };
     const rqToggle = r => () => this.setState({ reqOff: reqOff.includes(r) ? reqOff.filter(x => x !== r) : [...reqOff, r] });
     const mkCtl = (label, spec, first) => {
       const [kind, rest = ''] = spec.split(/:(.*)/s);
@@ -1381,7 +1394,7 @@ class Component extends DCLogic {
       ...(isV3 ? [{ text: 'Ответы помощника меняют порядок выдачи: сначала то, что совпадает с важным для вас', tip: 'Поменять ответы можно кнопкой «Изменить ответы» над списком.' }] : []) ];
     const allVals = {
       mfSum: isBizMode, mfChips: SUMC, mfSumTitle: 'Сейчас в поиске', mfRules, mfHasRules: mfRules.length > 0,
-      mfBreak: isBizMode ? 'Подходит под ' + B.acc + ': ' + fitTot + ' · ' + (isV2 ? 'почти' : 'можно переделать') + ': ' + almostTot : '',
+      mfBreak: isBizMode ? 'Подходит под ' + ACCU + ': ' + fitTot + ' · ' + (isV2 ? 'почти' : 'можно переделать') + ': ' + almostTot : '',
       resetAll: () => this.setState(Object.assign({ mf: {}, f1: false, ptOpen: false, dtOpen: false, pf: '', pt: '', gR: [], gM: [], gMin: '' }, isV2 ? (biz ? preset(biz) : { tys: [], af: '', at: '', reqOff: [] }) : {}, { mfOpen: true })),
       mfOpen, mfRows, mfTitle: 'Ещё фильтры', mfSub: mfType,
       openMf: () => this.setState({ mfOpen: true, dd: null, sFocus: false }), closeMf: () => this.setState({ mfOpen: false, ptOpen: false, dtOpen: false }),
@@ -1426,8 +1439,8 @@ class Component extends DCLogic {
       ...filterVals, ...searchVals, ...geoVals, ...allVals,
       likeTip: 'Таким значком мы отмечаем помещения, где совпадают все отмеченные требования или уже работал такой же бизнес. Он же стоит на пинах карты.', showCounter: !(isV2 && !noBiz && selected == null) && !(grouped && selected != null), isV1, isV2, showProdBar: isProd || isV3, pins, halos, entries, open, canClose, close, counter, listNote, hasBack, backLabel, back,
       total: (listN ?? total) + ' ' + plural(listN ?? total, ['объект', 'объекта', 'объектов']) + ' списком',
-      hasBiz: !!biz && (isV1 || isV2), bizName: B.name, bizGen: B.gen, clearBiz: () => this.setState({ biz: null, selected: null, tys: [], af: '', at: '', reqOff: [] }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
-      bizChips, bizSeg, reqChips, showReq: isV2 && !noBiz, reqTitle: 'Требования ' + B.gen + ':',
+      hasBiz: !!biz && (isV1 || isV2), bizName: B.name + (MULTI ? ' +' + (SELB.length - 1) : ''), bizGen: B.gen, clearBiz: () => this.setState({ biz: null, selected: null, tys: [], af: '', at: '', reqOff: [] }), searchPlaceholder: (isV1 || isV2) ? '' : 'Что ищете?',
+      bizChips, bizSeg, reqChips, showReq: isV2 && !noBiz, reqTitle: '',
       hasHint, hintTitle, hintText, hintStyle, hasLegend, legend1: legend[0], legend2: legend[1], legend3: legend[2],
       showLayers, layerOpts, layersStyle,
       wizardOpen, stepNum, stepTitle, stepHint, stepOpts, canPrev: step > 1, prev: () => this.setState({ step: step - 1 }), canShow, showLabel, showResults: () => this.setState({ step: 4 }),
